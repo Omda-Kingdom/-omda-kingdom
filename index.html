@@ -42,6 +42,7 @@ button{cursor:pointer;font-family:inherit}
 .features{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid #f5bd25;border-bottom:2px solid #f5bd25}
 .feature{text-align:center;padding:20px 5px;color:#f5bd25;font-weight:bold;border-left:1px solid #f5bd25;line-height:1.8}
 footer{text-align:center;padding:25px;color:#f5bd25;line-height:2}
+
 @media(max-width:600px){
 header{gap:5px;padding:8px}
 .hero{padding:25px 15px}
@@ -132,6 +133,36 @@ id:3,
 name:"ثوب سعودي فاخر – أسود",
 price:4000,
 image:"1000011777.png"
+},
+{
+id:4,
+name:"منتج فاخر جديد 1",
+price:4000,
+image:"IMG_226128_074418.png"
+},
+{
+id:5,
+name:"منتج فاخر جديد 2",
+price:4000,
+image:"IMG_226128_074435.png"
+},
+{
+id:6,
+name:"منتج فاخر جديد 3",
+price:4000,
+image:"IMG_2026128_074500.png"
+},
+{
+id:7,
+name:"منتج فاخر جديد 4",
+price:4000,
+image:"IMG_2026128_18224.png"
+},
+{
+id:8,
+name:"منتج فاخر جديد 5",
+price:4000,
+image:"IMG_2026128_18238.png"
 }
 ];
 
@@ -142,12 +173,14 @@ let q=document.getElementById("search").value.toLowerCase();
 
 document.getElementById("products").innerHTML=
 products.filter(p=>p.name.toLowerCase().includes(q)).map(p=>`
+
 <div class="card">
 <img src="${p.image}" alt="${p.name}">
 <h3>${p.name}</h3>
 <div class="price">${p.price.toLocaleString()} دج</div>
 <button class="add" onclick="add(${p.id})">🛒 أضف إلى السلة</button>
 </div>
+
 `).join("");
 }
 
@@ -170,12 +203,14 @@ cart.reduce((s,p)=>s+p.qty,0);
 
 document.getElementById("cartItems").innerHTML=
 cart.length?cart.map(p=>`
+
 <div class="cartrow">
 <span>${p.name} × ${p.qty}</span>
 <span>${p.price*p.qty} دج
 <button class="remove" onclick="removeItem(${p.id})">حذف</button>
 </span>
 </div>
+
 `).join(""):"السلة فارغة";
 
 let total=cart.reduce((s,p)=>s+p.price*p.qty,0);
@@ -213,6 +248,5 @@ render();
 updateCart();
 
 </script>
-
 </body>
 </html>
