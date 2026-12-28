@@ -9,38 +9,106 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Tahoma,Arial;background:#050505;color:white}
-header{background:#000;border-bottom:3px solid #f5bd25;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+
+header{
+background:#000;border-bottom:3px solid #f5bd25;
+padding:12px;display:flex;align-items:center;
+justify-content:space-between;gap:10px
+}
+
 .logo{color:#f5bd25;font-size:clamp(17px,4vw,32px);font-weight:bold}
 .logo span{color:#159c38}
-.search{width:22%;min-width:85px;background:#222;border:1px solid #777;border-radius:25px;padding:10px;color:white}
+.search{
+width:22%;min-width:85px;background:#222;
+border:1px solid #777;border-radius:25px;
+padding:10px;color:white
+}
+
 button{cursor:pointer;font-family:inherit}
 .cartbtn{background:none;color:white;border:0;font-size:25px}
-.hero{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:35px 5%;background:linear-gradient(120deg,#273b4e,#090909 60%);border-bottom:3px solid #f5bd25}
+
+.hero{
+display:flex;align-items:center;justify-content:space-between;
+gap:15px;padding:35px 5%;
+background:linear-gradient(120deg,#273b4e,#090909 60%);
+border-bottom:3px solid #f5bd25
+}
 .hero h2{font-size:clamp(25px,5vw,45px);line-height:1.5}
 .hero h2 span{color:#f5bd25}
 .hero p{line-height:2;margin-top:10px}
-.hero button{background:#f5bd25;color:black;border:0;border-radius:30px;padding:13px 25px;font-size:18px;font-weight:bold;margin-top:18px}
+.hero button{
+background:#f5bd25;color:black;border:0;
+border-radius:30px;padding:13px 25px;
+font-size:18px;font-weight:bold;margin-top:18px
+}
 .hero-logo{font-size:85px;color:#f5bd25}
-.categories{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:12px;border-bottom:2px solid #f5bd25}
-.cat{background:#fff5df;color:#111;border:2px solid #f5bd25;border-radius:12px;text-align:center;padding:12px 3px;font-weight:bold}
+
+.categories{
+display:grid;grid-template-columns:repeat(5,1fr);
+gap:10px;padding:12px;border-bottom:2px solid #f5bd25
+}
+.cat{
+background:#fff5df;color:#111;border:2px solid #f5bd25;
+border-radius:12px;text-align:center;padding:12px 3px;
+font-weight:bold
+}
 .cat span{display:block;font-size:30px;margin-bottom:7px}
+
 .heading{display:flex;align-items:center;gap:15px;padding:20px}
-.heading h2{background:#f5bd25;color:#111;padding:12px 20px;border-radius:25px;font-size:20px;white-space:nowrap}
+.heading h2{
+background:#f5bd25;color:#111;padding:12px 20px;
+border-radius:25px;font-size:20px;white-space:nowrap
+}
 .line{height:2px;background:#f5bd25;flex:1}
-.products{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding:10px 20px 25px}
-.card{background:#fff8e9;color:#111;border:2px solid #f5bd25;border-radius:12px;overflow:hidden;text-align:center}
-.card img{width:100%;height:280px;object-fit:cover;display:block}
+
+.products{
+display:grid;grid-template-columns:repeat(3,1fr);
+gap:15px;padding:10px 20px 25px
+}
+.card{
+background:#fff8e9;color:#111;border:2px solid #f5bd25;
+border-radius:12px;overflow:hidden;text-align:center
+}
+.card img{
+width:100%;height:280px;object-fit:cover;display:block;
+background:#ddd
+}
 .card h3{font-size:17px;padding:12px 5px}
 .price{font-size:22px;font-weight:bold;color:#145b32;padding-bottom:10px}
-.add{width:calc(100% - 16px);margin:0 8px 10px;background:#f5bd25;border:0;border-radius:10px;padding:12px;font-size:16px;font-weight:bold}
-.cart{margin:15px;padding:18px;background:#111;border:1px solid #f5bd25;border-radius:10px}
+.add{
+width:calc(100% - 16px);margin:0 8px 10px;
+background:#f5bd25;border:0;border-radius:10px;
+padding:12px;font-size:16px;font-weight:bold
+}
+
+.cart{
+margin:15px;padding:18px;background:#111;
+border:1px solid #f5bd25;border-radius:10px
+}
 .cart h2{color:#f5bd25;margin-bottom:15px}
-.cartrow{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #444;gap:10px}
-.remove{background:#a22;color:white;border:0;padding:6px 10px;border-radius:5px}
+.cartrow{
+display:flex;justify-content:space-between;
+padding:10px 0;border-bottom:1px solid #444;gap:10px
+}
+.remove{
+background:#a22;color:white;border:0;
+padding:6px 10px;border-radius:5px
+}
 .total{font-size:22px;color:#f5bd25;font-weight:bold;margin:20px 0}
-.order{width:100%;background:#168b50;color:white;border:0;border-radius:8px;padding:15px;font-size:18px;font-weight:bold}
-.features{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid #f5bd25;border-bottom:2px solid #f5bd25}
-.feature{text-align:center;padding:20px 5px;color:#f5bd25;font-weight:bold;border-left:1px solid #f5bd25;line-height:1.8}
+.order{
+width:100%;background:#168b50;color:white;
+border:0;border-radius:8px;padding:15px;
+font-size:18px;font-weight:bold
+}
+
+.features{
+display:grid;grid-template-columns:repeat(3,1fr);
+border-top:2px solid #f5bd25;border-bottom:2px solid #f5bd25
+}
+.feature{
+text-align:center;padding:20px 5px;color:#f5bd25;
+font-weight:bold;border-left:1px solid #f5bd25;line-height:1.8
+}
 footer{text-align:center;padding:25px;color:#f5bd25;line-height:2}
 
 @media(max-width:600px){
@@ -114,59 +182,66 @@ header{gap:5px;padding:8px}
 
 <script>
 
+// أسماء الصور يجب أن تطابق أسماء ملفات GitHub حرفياً
 const products=[
 {
 id:1,
 name:"ثوب سعودي فاخر – أزرق",
 price:4000,
-image:"./IMG_٢٠٢٦١٢٢٨_٠٧٤٤١٨.png"
+image:"IMG_٢٠٢٦١٢٢٨_٠٧٤٤١٨.png"
 },
 {
 id:2,
 name:"ثوب سعودي فاخر – بيج",
 price:4000,
-image:"./IMG_٢٠٢٦١٢٢٨_٠٧٤٤٣٥.png"
+image:"IMG_٢٠٢٦١٢٢٨_٠٧٤٤٣٥.png"
 },
 {
 id:3,
 name:"ثوب سعودي فاخر – أسود",
 price:4000,
-image:"./IMG_٢٠٢٦١٢٢٨_٠٧٤٥٠٠.png"
+image:"IMG_٢٠٢٦١٢٢٨_٠٧٤٥٠٠.png"
 },
 {
 id:4,
 name:"منتج فاخر جديد 1",
 price:4000,
-image:"./IMG_٢٠٢٦١٢٢٨_١٨٢٠٢٤.png"
+image:"IMG_٢٠٢٦١٢٢٨_١٨٢٠٢٤.png"
 },
 {
 id:5,
 name:"منتج فاخر جديد 2",
 price:4000,
-image:"./IMG_٢٠٢٦١٢٢٨_١٨٢٠٣٨.png"
+image:"IMG_٢٠٢٦١٢٢٨_١٨٢٠٣٨.png"
 },
 {
 id:6,
 name:"منتج فاخر جديد 3",
 price:4000,
-image:"./IMG_٢٠٢٦١٢٢٨_١٨٢٠٥٤.png"
+image:"IMG_٢٠٢٦١٢٢٨_١٨٢٠٥٤.png"
 }
 ];
 
 let cart=[];
 
 function render(){
+
 let q=document.getElementById("search").value.toLowerCase();
 
 document.getElementById("products").innerHTML=
 products.filter(p=>p.name.toLowerCase().includes(q)).map(p=>`
 
 <div class="card">
-<img src="${p.image}" alt="${p.name}"
-onerror="this.alt='تعذر تحميل الصورة';this.style.background='#ddd';">
+<img
+src="./"+encodeURIComponent(p.image)
+alt="${p.name}"
+onerror="this.dataset.failed='true';this.alt='الصورة غير موجودة: '+this.alt;"
+>
 <h3>${p.name}</h3>
 <div class="price">${p.price.toLocaleString()} دج</div>
-<button class="add" onclick="add(${p.id})">🛒 أضف إلى السلة</button>
+<button class="add" onclick="add(${p.id})">
+🛒 أضف إلى السلة
+</button>
 </div>
 
 `).join("");
@@ -175,8 +250,10 @@ onerror="this.alt='تعذر تحميل الصورة';this.style.background='#ddd
 function add(id){
 let p=products.find(x=>x.id===id);
 let item=cart.find(x=>x.id===id);
+
 if(item)item.qty++;
 else cart.push({...p,qty:1});
+
 updateCart();
 }
 
@@ -186,6 +263,7 @@ updateCart();
 }
 
 function updateCart(){
+
 document.getElementById("count").textContent=
 cart.reduce((s,p)=>s+p.qty,0);
 
@@ -194,7 +272,8 @@ cart.length?cart.map(p=>`
 
 <div class="cartrow">
 <span>${p.name} × ${p.qty}</span>
-<span>${p.price*p.qty} دج
+<span>
+${p.price*p.qty} دج
 <button class="remove" onclick="removeItem(${p.id})">حذف</button>
 </span>
 </div>
@@ -212,6 +291,7 @@ document.getElementById("cart").scrollIntoView({behavior:"smooth"});
 }
 
 function order(){
+
 if(!cart.length){
 alert("أضف منتجًا إلى السلة أولًا");
 return;
@@ -223,7 +303,9 @@ cart.forEach(p=>{
 msg+=p.name+" × "+p.qty+" = "+p.price*p.qty+" دج\n";
 });
 
-msg+="\nالمجموع: "+cart.reduce((s,p)=>s+p.price*p.qty,0)+" دج";
+msg+="\nالمجموع: "+
+cart.reduce((s,p)=>s+p.price*p.qty,0)+" دج";
+
 msg+="\nالاسم والعنوان: ";
 
 window.open(
