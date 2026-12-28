@@ -7,41 +7,31 @@
 <title>OMDA KINGDOM | عمدة المملكة</title>
 
 <style>
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
+*{box-sizing:border-box;margin:0;padding:0}
 
 :root{
   --gold:#e8bd52;
-  --gold-light:#f5d98b;
-  --green:#168b50;
-  --black:#080808;
+  --light:#f5d98b;
+  --bg:#080808;
 }
 
 body{
   font-family:Tahoma,Arial,sans-serif;
-  background:var(--black);
+  background:var(--bg);
   color:white;
   line-height:1.6;
 }
 
-button,input,select,textarea{
-  font-family:inherit;
-}
-
-button{
-  cursor:pointer;
-}
+button,input,select,textarea{font-family:inherit}
+button{cursor:pointer}
 
 .topbar{
   background:#000;
   color:var(--gold);
   text-align:center;
-  padding:7px;
+  padding:8px;
   font-size:12px;
-  border-bottom:1px solid #5f4b22;
+  border-bottom:1px solid #695329;
 }
 
 header{
@@ -65,17 +55,16 @@ header{
 }
 
 .logo{
+  color:var(--gold);
   font-size:20px;
   font-weight:bold;
-  color:var(--gold);
-  line-height:1.4;
 }
 
 .logo small{
   display:block;
+  text-align:center;
   color:white;
   font-size:13px;
-  text-align:center;
 }
 
 .header-tools{
@@ -87,7 +76,7 @@ header{
 .search{
   width:180px;
   padding:10px;
-  border:1px solid #8a6c2d;
+  border:1px solid #80652e;
   border-radius:8px;
   background:#111;
   color:white;
@@ -95,26 +84,47 @@ header{
 }
 
 .cart-button{
-  border:1px solid var(--gold);
   background:#17130b;
   color:var(--gold);
+  border:1px solid var(--gold);
   border-radius:8px;
   padding:9px 13px;
   font-weight:bold;
 }
 
+/* صورة الواجهة */
+
 .hero{
   width:100%;
   background:#111;
   overflow:hidden;
+  border-bottom:3px solid var(--gold);
 }
 
 .hero img{
   display:block;
   width:100%;
   max-height:520px;
+  min-height:150px;
   object-fit:cover;
 }
+
+.image-fallback{
+  display:none;
+  text-align:center;
+  color:#e8bd52;
+  background:#171717;
+  border:1px dashed #80652e;
+  padding:30px 10px;
+  font-size:13px;
+}
+
+.hero .image-fallback{
+  min-height:180px;
+  padding:65px 10px;
+}
+
+/* البطاقات الذهبية */
 
 .benefits{
   display:grid;
@@ -132,7 +142,7 @@ header{
   padding:18px 8px;
   text-align:center;
   box-shadow:0 5px 18px #0008;
-  transition:all .3s ease;
+  transition:.3s;
 }
 
 .benefit:hover{
@@ -151,9 +161,8 @@ header{
 
 .benefit strong{
   display:block;
-  color:var(--gold-light);
+  color:var(--light);
   font-size:13px;
-  line-height:1.7;
 }
 
 .benefit small{
@@ -161,8 +170,9 @@ header{
   color:#aaa;
   font-size:11px;
   margin-top:6px;
-  line-height:1.6;
 }
+
+/* نوع الشراء */
 
 .order-types{
   max-width:900px;
@@ -182,14 +192,14 @@ header{
   background:#151515;
   color:#ddd;
   font-weight:bold;
-  transition:.2s;
 }
 
 .type-btn.active{
   background:linear-gradient(135deg,#e8bd52,#987027);
   color:#080808;
-  border-color:var(--gold-light);
 }
+
+/* التصنيفات */
 
 .section-title{
   text-align:center;
@@ -205,8 +215,6 @@ header{
   padding:12px;
   max-width:1200px;
   margin:auto;
-  scrollbar-width:thin;
-  scrollbar-color:var(--gold) #111;
 }
 
 .category{
@@ -217,16 +225,16 @@ header{
   padding:10px 15px;
   border-radius:25px;
   font-size:13px;
-  transition:.2s;
 }
 
 .category.active,
 .category:hover{
   background:var(--gold);
   color:#090909;
-  border-color:var(--gold);
   font-weight:bold;
 }
+
+/* المنتجات الستة */
 
 .products{
   max-width:1200px;
@@ -251,12 +259,18 @@ header{
   box-shadow:0 7px 20px #e8bd5220;
 }
 
-.product img{
+.product-image{
   width:100%;
   height:250px;
+  background:#171717;
+  overflow:hidden;
+}
+
+.product-image img{
+  width:100%;
+  height:100%;
   display:block;
   object-fit:cover;
-  background:#171717;
 }
 
 .product-info{
@@ -266,7 +280,7 @@ header{
 
 .product h3{
   font-size:15px;
-  color:#f1d17b;
+  color:var(--light);
   margin-bottom:7px;
 }
 
@@ -287,10 +301,6 @@ header{
   font-weight:bold;
 }
 
-.add-btn:hover{
-  filter:brightness(1.12);
-}
-
 .empty-category{
   grid-column:1/-1;
   text-align:center;
@@ -300,6 +310,8 @@ header{
   border-radius:12px;
   padding:30px 15px;
 }
+
+/* السلة */
 
 .cart-section{
   max-width:850px;
@@ -332,17 +344,8 @@ header{
   font-size:13px;
 }
 
-.cart-item:last-child{
-  border-bottom:0;
-}
-
-.cart-item-info{
-  flex:1;
-}
-
-.cart-item-info strong{
-  color:var(--gold-light);
-}
+.cart-item-info{flex:1}
+.cart-item-info strong{color:var(--light)}
 
 .quantity-controls{
   display:flex;
@@ -370,6 +373,8 @@ header{
   color:var(--gold);
   margin-top:15px;
 }
+
+/* معلومات المشتري */
 
 .form-grid{
   display:grid;
@@ -414,9 +419,7 @@ header{
   font-weight:bold;
 }
 
-.whatsapp-btn:hover{
-  background:#20a765;
-}
+/* معلومات المتجر */
 
 .info-section{
   max-width:1100px;
@@ -444,10 +447,7 @@ header{
   margin-bottom:7px;
 }
 
-.info-card strong{
-  color:var(--gold);
-  font-size:13px;
-}
+.info-card strong{color:var(--gold)}
 
 footer{
   background:#030303;
@@ -457,16 +457,8 @@ footer{
   margin-top:35px;
 }
 
-footer h2{
-  color:var(--gold);
-  font-size:19px;
-}
-
-footer p{
-  color:#aaa;
-  font-size:12px;
-  margin-top:7px;
-}
+footer h2{color:var(--gold)}
+footer p{color:#aaa;font-size:12px;margin-top:7px}
 
 @media(max-width:700px){
   .products{
@@ -474,17 +466,9 @@ footer p{
     gap:10px;
   }
 
-  .product img{
-    height:190px;
-  }
-
-  .search{
-    width:130px;
-  }
-
-  .logo{
-    font-size:17px;
-  }
+  .product-image{height:190px}
+  .search{width:130px}
+  .logo{font-size:17px}
 
   .benefits{
     gap:7px;
@@ -496,35 +480,17 @@ footer p{
     border-radius:12px;
   }
 
-  .benefit-icon{
-    font-size:23px;
-  }
+  .benefit-icon{font-size:23px}
+  .benefit strong{font-size:11px}
+  .benefit small{font-size:9px}
 
-  .benefit strong{
-    font-size:11px;
-  }
-
-  .benefit small{
-    font-size:9px;
-  }
-
-  .info-grid{
-    grid-template-columns:1fr;
-  }
+  .info-grid{grid-template-columns:1fr}
 }
 
 @media(max-width:380px){
-  .products{
-    grid-template-columns:1fr;
-  }
-
-  .product img{
-    height:260px;
-  }
-
-  .form-grid{
-    grid-template-columns:1fr;
-  }
+  .products{grid-template-columns:1fr}
+  .product-image{height:260px}
+  .form-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -549,7 +515,6 @@ footer p{
         type="search"
         id="searchInput"
         placeholder="ابحث عن منتج..."
-        oninput="renderProducts()"
       >
 
       <button class="cart-button" onclick="scrollToCart()">
@@ -563,12 +528,17 @@ footer p{
 <!-- صورة الواجهة -->
 <section class="hero">
   <img
-    src="./IMG_20261228_172442.png"
-    alt="واجهة متجر عمدة المملكة"
+    src="./IMG_226228_172442.png"
+    alt="واجهة عمدة المملكة"
+    onerror="imageFailed(this)"
   >
+  <div class="image-fallback">
+    تعذر تحميل صورة الواجهة.
+    تحقق من اسم الملف في GitHub.
+  </div>
 </section>
 
-<!-- البطاقات الاحترافية الثلاث -->
+<!-- البطاقات الثلاث -->
 <section class="benefits">
 
   <div class="benefit">
@@ -591,22 +561,16 @@ footer p{
 
 </section>
 
-<!-- اختيار نوع الشراء -->
+<!-- نوع الشراء -->
 <div class="order-types">
 
-  <button
-    class="type-btn active"
-    id="retailBtn"
-    onclick="setOrderType('retail')"
-  >
+  <button class="type-btn active" id="retailBtn"
+    onclick="setOrderType('retail')">
     شراء بالتجزئة
   </button>
 
-  <button
-    class="type-btn"
-    id="wholesaleBtn"
-    onclick="setOrderType('wholesale')"
-  >
+  <button class="type-btn" id="wholesaleBtn"
+    onclick="setOrderType('wholesale')">
     شراء بالجملة
   </button>
 
@@ -617,31 +581,38 @@ footer p{
 <!-- التصنيفات -->
 <div class="categories">
 
-  <button class="category active" onclick="setCategory('all',this)">
+  <button class="category active"
+    onclick="setCategory('all',this)">
     جميع المنتجات
   </button>
 
-  <button class="category" onclick="setCategory('shirts',this)">
+  <button class="category"
+    onclick="setCategory('shirts',this)">
     👕 أقمصة رجالية فاخرة
   </button>
 
-  <button class="category" onclick="setCategory('jalabib',this)">
+  <button class="category"
+    onclick="setCategory('jalabib',this)">
     🧕 جلابيب شرعية
   </button>
 
-  <button class="category" onclick="setCategory('perfumes',this)">
+  <button class="category"
+    onclick="setCategory('perfumes',this)">
     🧴 عطور
   </button>
 
-  <button class="category" onclick="setCategory('incense',this)">
+  <button class="category"
+    onclick="setCategory('incense',this)">
     🪔 أبخرة
   </button>
 
-  <button class="category" onclick="setCategory('gifts',this)">
+  <button class="category"
+    onclick="setCategory('gifts',this)">
     🎁 هدايا
   </button>
 
-  <button class="category" onclick="setCategory('other',this)">
+  <button class="category"
+    onclick="setCategory('other',this)">
     ✨ منتجات أخرى
   </button>
 
@@ -654,7 +625,6 @@ footer p{
 <section class="cart-section" id="cartSection">
 
   <div class="panel">
-
     <h2>🛒 سلة المشتريات</h2>
 
     <div id="cartItems">
@@ -666,26 +636,18 @@ footer p{
     <div class="total" id="cartTotal">
       المجموع: 0 دج
     </div>
-
   </div>
 
   <div class="panel">
-
     <h2>📋 معلومات المشتري</h2>
 
     <div class="form-grid">
 
-      <input
-        type="text"
-        id="customerName"
-        placeholder="الاسم واللقب"
-      >
+      <input type="text" id="customerName"
+        placeholder="الاسم واللقب">
 
-      <input
-        type="tel"
-        id="customerPhone"
-        placeholder="رقم الهاتف"
-      >
+      <input type="tel" id="customerPhone"
+        placeholder="رقم الهاتف">
 
       <select id="wilaya">
         <option value="">اختر الولاية</option>
@@ -749,21 +711,16 @@ footer p{
         <option>المنيعة</option>
       </select>
 
-      <input
-        type="text"
-        id="municipality"
-        placeholder="البلدية"
-      >
+      <input type="text" id="municipality"
+        placeholder="البلدية">
 
-      <textarea
-        id="address"
-        placeholder="العنوان الإضافي أو تفاصيل التوصيل"
-      ></textarea>
+      <textarea id="address"
+        placeholder="العنوان الإضافي أو تفاصيل التوصيل"></textarea>
 
     </div>
 
     <button class="whatsapp-btn" onclick="sendOrder()">
-      <span>📲</span> تأكيد الطلب عبر واتساب
+      📲 تأكيد الطلب عبر واتساب
     </button>
 
   </div>
@@ -802,24 +759,18 @@ footer p{
     </div>
 
   </div>
-
 </section>
 
 <footer>
-
   <h2>OMDA KINGDOM</h2>
-
   <p>عمدة المملكة – عنوان الأناقة والتميز</p>
-
   <p>للطلب والاستفسار: 0652118560</p>
-
   <p>© 2026 جميع الحقوق محفوظة</p>
-
 </footer>
 
 <script>
 
-/* المنتجات الستة فقط */
+/* المنتجات الستة بأسمائها */
 
 const products = [
 
@@ -873,38 +824,49 @@ const products = [
 
 ];
 
-let cart = [];
-let currentCategory = "all";
-let orderType = "retail";
+let cart=[];
+let currentCategory="all";
+let orderType="retail";
+
+/* معالجة فشل تحميل الصور */
+
+function imageFailed(img){
+
+  img.style.display="none";
+
+  const fallback=img.nextElementSibling;
+
+  if(fallback){
+    fallback.style.display="block";
+  }
+
+}
 
 /* عرض المنتجات */
 
 function renderProducts(){
 
-  const container = document.getElementById("products");
+  const container=document.getElementById("products");
 
-  const search = document
-    .getElementById("searchInput")
-    .value
-    .trim()
-    .toLowerCase();
+  const search=document.getElementById("searchInput")
+    .value.trim().toLowerCase();
 
-  const filtered = products.filter(product => {
+  const filtered=products.filter(product=>{
 
-    const categoryMatch =
-      currentCategory === "all" ||
-      product.category === currentCategory;
+    const categoryMatch=
+      currentCategory==="all" ||
+      product.category===currentCategory;
 
-    const searchMatch =
+    const searchMatch=
       product.name.toLowerCase().includes(search);
 
     return categoryMatch && searchMatch;
 
   });
 
-  if(filtered.length === 0){
+  if(filtered.length===0){
 
-    container.innerHTML = `
+    container.innerHTML=`
       <div class="empty-category">
         لا توجد منتجات في هذا القسم حالياً.
         <br>
@@ -915,16 +877,25 @@ function renderProducts(){
     return;
   }
 
-  container.innerHTML = filtered.map(product => `
+  container.innerHTML=filtered.map(product=>`
 
     <article class="product">
 
-      <img
-        src="./${product.image}"
-        alt="${product.name}"
-        loading="lazy"
-        onerror="this.style.display='none';this.parentElement.style.background='#171717';"
-      >
+      <div class="product-image">
+
+        <img
+          src="./${product.image}"
+          alt="${product.name}"
+          onerror="imageFailed(this)"
+        >
+
+        <div class="image-fallback">
+          تعذر تحميل صورة هذا القميص.
+          <br>
+          اسم الملف: ${product.image}
+        </div>
+
+      </div>
 
       <div class="product-info">
 
@@ -932,17 +903,15 @@ function renderProducts(){
 
         <div class="price">
           ${
-            orderType === "retail"
-            ? product.price.toLocaleString("en-US") + " دج"
+            orderType==="retail"
+            ? product.price.toLocaleString("en-US")+" دج"
             : "سعر الجملة عند التواصل"
           }
         </div>
 
-        <button
-          class="add-btn"
-          onclick="addToCart(${product.id})"
-        >
-          ${orderType === "retail" ? "إضافة إلى السلة 🛒" : "طلب عرض سعر"}
+        <button class="add-btn"
+          onclick="addToCart(${product.id})">
+          ${orderType==="retail"?"إضافة إلى السلة 🛒":"طلب عرض سعر"}
         </button>
 
       </div>
@@ -953,11 +922,16 @@ function renderProducts(){
 
 }
 
+/* البحث */
+
+document.getElementById("searchInput")
+  .addEventListener("input",renderProducts);
+
 /* تغيير التصنيف */
 
 function setCategory(category,button){
 
-  currentCategory = category;
+  currentCategory=category;
 
   document.querySelectorAll(".category").forEach(item=>{
     item.classList.remove("active");
@@ -969,58 +943,55 @@ function setCategory(category,button){
 
 }
 
-/* نوع الطلب */
+/* نوع الشراء */
 
 function setOrderType(type){
 
-  orderType = type;
+  orderType=type;
 
   document.getElementById("retailBtn")
-    .classList.toggle("active",type === "retail");
+    .classList.toggle("active",type==="retail");
 
   document.getElementById("wholesaleBtn")
-    .classList.toggle("active",type === "wholesale");
+    .classList.toggle("active",type==="wholesale");
 
   renderProducts();
   updateCart();
 
 }
 
-/* إضافة للسلة */
+/* إضافة منتج للسلة */
 
 function addToCart(id){
 
-  const product = products.find(item=>item.id === id);
+  const product=products.find(item=>item.id===id);
 
-  if(!product) return;
+  if(!product)return;
 
-  const existing = cart.find(item=>item.id === id);
+  const existing=cart.find(item=>item.id===id);
 
   if(existing){
     existing.quantity++;
   }else{
-    cart.push({
-      ...product,
-      quantity:1
-    });
+    cart.push({...product,quantity:1});
   }
 
   updateCart();
 
 }
 
-/* تعديل الكمية */
+/* تغيير الكمية */
 
 function changeQuantity(id,change){
 
-  const item = cart.find(product=>product.id === id);
+  const item=cart.find(product=>product.id===id);
 
-  if(!item) return;
+  if(!item)return;
 
-  item.quantity += change;
+  item.quantity+=change;
 
-  if(item.quantity <= 0){
-    cart = cart.filter(product=>product.id !== id);
+  if(item.quantity<=0){
+    cart=cart.filter(product=>product.id!==id);
   }
 
   updateCart();
@@ -1031,7 +1002,7 @@ function changeQuantity(id,change){
 
 function removeFromCart(id){
 
-  cart = cart.filter(item=>item.id !== id);
+  cart=cart.filter(item=>item.id!==id);
 
   updateCart();
 
@@ -1041,18 +1012,17 @@ function removeFromCart(id){
 
 function updateCart(){
 
-  const container = document.getElementById("cartItems");
+  const container=document.getElementById("cartItems");
 
-  const count = cart.reduce(
-    (sum,item)=>sum+item.quantity,
-    0
+  const count=cart.reduce(
+    (sum,item)=>sum+item.quantity,0
   );
 
-  document.getElementById("cartCount").textContent = count;
+  document.getElementById("cartCount").textContent=count;
 
-  if(cart.length === 0){
+  if(cart.length===0){
 
-    container.innerHTML = `
+    container.innerHTML=`
       <p style="text-align:center;color:#aaa">
         السلة فارغة حالياً
       </p>
@@ -1060,7 +1030,7 @@ function updateCart(){
 
   }else{
 
-    container.innerHTML = cart.map(item=>`
+    container.innerHTML=cart.map(item=>`
 
       <div class="cart-item">
 
@@ -1070,9 +1040,9 @@ function updateCart(){
 
           <div style="color:#aaa">
             ${
-              orderType === "retail"
-              ? (item.price * item.quantity).toLocaleString("en-US") + " دج"
-              : item.quantity + " قطعة"
+              orderType==="retail"
+              ? (item.price*item.quantity).toLocaleString("en-US")+" دج"
+              : item.quantity+" قطعة"
             }
           </div>
 
@@ -1086,10 +1056,8 @@ function updateCart(){
 
           <button onclick="changeQuantity(${item.id},-1)">-</button>
 
-          <button
-            class="remove-btn"
-            onclick="removeFromCart(${item.id})"
-          >
+          <button class="remove-btn"
+            onclick="removeFromCart(${item.id})">
             حذف
           </button>
 
@@ -1101,15 +1069,14 @@ function updateCart(){
 
   }
 
-  const total = cart.reduce(
-    (sum,item)=>sum+(item.price*item.quantity),
-    0
+  const total=cart.reduce(
+    (sum,item)=>sum+(item.price*item.quantity),0
   );
 
-  document.getElementById("cartTotal").textContent =
-    orderType === "retail"
-    ? "المجموع: " + total.toLocaleString("en-US") + " دج"
-    : "سعر الجملة: عند التواصل";
+  document.getElementById("cartTotal").textContent=
+    orderType==="retail"
+    ?"المجموع: "+total.toLocaleString("en-US")+" دج"
+    :"سعر الجملة: عند التواصل";
 
 }
 
@@ -1118,9 +1085,7 @@ function updateCart(){
 function scrollToCart(){
 
   document.getElementById("cartSection")
-    .scrollIntoView({
-      behavior:"smooth"
-    });
+    .scrollIntoView({behavior:"smooth"});
 
 }
 
@@ -1128,89 +1093,68 @@ function scrollToCart(){
 
 function sendOrder(){
 
-  if(cart.length === 0){
-
+  if(cart.length===0){
     alert("يرجى إضافة منتج واحد على الأقل إلى السلة.");
-
     return;
-
   }
 
-  const name = document.getElementById("customerName").value.trim();
-  const phone = document.getElementById("customerPhone").value.trim();
-  const wilaya = document.getElementById("wilaya").value;
-  const municipality = document.getElementById("municipality").value.trim();
-  const address = document.getElementById("address").value.trim();
+  const name=document.getElementById("customerName").value.trim();
+  const phone=document.getElementById("customerPhone").value.trim();
+  const wilaya=document.getElementById("wilaya").value;
+  const municipality=document.getElementById("municipality").value.trim();
+  const address=document.getElementById("address").value.trim();
 
   if(!name || !phone || !wilaya || !municipality){
-
     alert("يرجى ملء الاسم ورقم الهاتف والولاية والبلدية.");
-
     return;
-
   }
 
-  let message = "👑 *طلب جديد من OMDA KINGDOM*\n\n";
+  let message="👑 *طلب جديد من OMDA KINGDOM*\n\n";
 
-  message += "🛍️ نوع الطلب: ";
-  message += orderType === "retail" ? "بالتجزئة\n\n" : "بالجملة\n\n";
+  message+="🛍️ نوع الطلب: ";
+  message+=orderType==="retail"?"بالتجزئة\n\n":"بالجملة\n\n";
 
-  message += "📦 *المنتجات المطلوبة:*\n";
+  message+="📦 *المنتجات المطلوبة:*\n";
 
   cart.forEach(item=>{
 
-    message +=
-      "• " + item.name +
-      "\nالكمية: " + item.quantity +
-      "\n";
+    message+="• "+item.name+"\n";
+    message+="الكمية: "+item.quantity+"\n";
 
-    if(orderType === "retail"){
-
-      message +=
-        "السعر: " +
-        (item.price * item.quantity).toLocaleString("en-US") +
+    if(orderType==="retail"){
+      message+="السعر: "+
+        (item.price*item.quantity).toLocaleString("en-US")+
         " دج\n";
-
     }
 
-    message += "\n";
+    message+="\n";
 
   });
 
-  const total = cart.reduce(
-    (sum,item)=>sum+(item.price*item.quantity),
-    0
+  const total=cart.reduce(
+    (sum,item)=>sum+(item.price*item.quantity),0
   );
 
-  if(orderType === "retail"){
-
-    message +=
-      "💰 *المجموع: " +
-      total.toLocaleString("en-US") +
-      " دج*\n\n";
-
+  if(orderType==="retail"){
+    message+="💰 *المجموع: "+
+      total.toLocaleString("en-US")+" دج*\n\n";
   }else{
-
-    message += "💰 السعر: يرجى تقديم عرض سعر للجملة\n\n";
-
+    message+="💰 السعر: يرجى تقديم عرض سعر للجملة\n\n";
   }
 
-  message += "👤 *معلومات المشتري:*\n";
-  message += "الاسم: " + name + "\n";
-  message += "الهاتف: " + phone + "\n";
-  message += "الولاية: " + wilaya + "\n";
-  message += "البلدية: " + municipality + "\n";
-  message += "العنوان: " + (address || "غير محدد") + "\n\n";
+  message+="👤 *معلومات المشتري:*\n";
+  message+="الاسم: "+name+"\n";
+  message+="الهاتف: "+phone+"\n";
+  message+="الولاية: "+wilaya+"\n";
+  message+="البلدية: "+municipality+"\n";
+  message+="العنوان: "+(address||"غير محدد")+"\n\n";
+  message+="شكراً لاختياركم OMDA KINGDOM 👑";
 
-  message += "شكراً لاختياركم OMDA KINGDOM 👑";
+  const whatsappNumber="213652118560";
 
-  const whatsappNumber = "213652118560";
-
-  const whatsappURL =
-    "https://wa.me/" +
-    whatsappNumber +
-    "?text=" +
-    encodeURIComponent(message);
+  const whatsappURL=
+    "https://wa.me/"+whatsappNumber+
+    "?text="+encodeURIComponent(message);
 
   window.open(whatsappURL,"_blank");
 
