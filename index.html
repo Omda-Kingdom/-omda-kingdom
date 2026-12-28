@@ -114,43 +114,42 @@ header{gap:5px;padding:8px}
 
 <script>
 
-// المنتجات وأسعارها والصور
 const products=[
 {
 id:1,
 name:"ثوب سعودي فاخر – أزرق",
 price:4000,
-image:"./IMG_226128_074418.png"
+image:"./IMG_٢٠٢٦١٢٢٨_٠٧٤٤١٨.png"
 },
 {
 id:2,
 name:"ثوب سعودي فاخر – بيج",
 price:4000,
-image:"./IMG_226128_074435.png"
+image:"./IMG_٢٠٢٦١٢٢٨_٠٧٤٤٣٥.png"
 },
 {
 id:3,
 name:"ثوب سعودي فاخر – أسود",
 price:4000,
-image:"./IMG_2026128_074500.png"
+image:"./IMG_٢٠٢٦١٢٢٨_٠٧٤٥٠٠.png"
 },
 {
 id:4,
 name:"منتج فاخر جديد 1",
 price:4000,
-image:"./IMG_2026128_18224.png"
+image:"./IMG_٢٠٢٦١٢٢٨_١٨٢٠٢٤.png"
 },
 {
 id:5,
 name:"منتج فاخر جديد 2",
 price:4000,
-image:"./IMG_2026128_18238.png"
+image:"./IMG_٢٠٢٦١٢٢٨_١٨٢٠٣٨.png"
 },
 {
 id:6,
 name:"منتج فاخر جديد 3",
 price:4000,
-image:"./IMG_2026128_18254.png"
+image:"./IMG_٢٠٢٦١٢٢٨_١٨٢٠٥٤.png"
 }
 ];
 
@@ -163,7 +162,8 @@ document.getElementById("products").innerHTML=
 products.filter(p=>p.name.toLowerCase().includes(q)).map(p=>`
 
 <div class="card">
-<img src="${p.image}" alt="${p.name}">
+<img src="${p.image}" alt="${p.name}"
+onerror="this.alt='تعذر تحميل الصورة';this.style.background='#ddd';">
 <h3>${p.name}</h3>
 <div class="price">${p.price.toLocaleString()} دج</div>
 <button class="add" onclick="add(${p.id})">🛒 أضف إلى السلة</button>
