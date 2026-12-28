@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OMDA KINGDOM | عمدة المملكة</title>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--gold:#e8b52b;--dark:#080808;--panel:#151515;--muted:#aaa}
@@ -77,7 +76,6 @@ footer strong{color:var(--gold)}
 }
 </style>
 </head>
-
 <body>
 
 <div class="topbar">مرحباً بكم في OMDA KINGDOM — عمدة المملكة ✨</div>
@@ -96,7 +94,7 @@ footer strong{color:var(--gold)}
 </header>
 
 <section class="hero">
- <img src="./IMG_٢٢٦٢٢٨_١٧٢٤٤٢.png" alt="واجهة عمدة المملكة"
+ <img src="./IMG_226228_172442.png" alt="واجهة عمدة المملكة"
  onerror="this.style.display='none';document.getElementById('heroFallback').style.display='block'">
  <div id="heroFallback" class="hero-fallback">OMDA KINGDOM — عمدة المملكة</div>
 </section>
@@ -118,14 +116,12 @@ footer strong{color:var(--gold)}
 
 <main class="section">
  <h2 class="section-title">تسوق من عمدة المملكة</h2>
-
  <div class="shop-options">
   <button class="gold-btn active" id="retailBtn" onclick="setOrderType('retail')">شراء بالتجزئة</button>
   <button class="dark-btn" id="wholesaleBtn" onclick="setOrderType('wholesale')">شراء بالجملة</button>
  </div>
 
  <input id="search" class="search-box" type="search" placeholder="ابحث عن المنتج..." oninput="renderProducts()">
-
  <div class="categories" id="categories">
   <button class="category active" onclick="setCategory('all',this)">جميع المنتجات</button>
   <button class="category" onclick="setCategory('shirts',this)">👕 أقمصة رجالية فاخرة</button>
@@ -135,7 +131,6 @@ footer strong{color:var(--gold)}
   <button class="category" onclick="setCategory('gifts',this)">🎁 هدايا</button>
   <button class="category" onclick="setCategory('other',this)">✨ منتجات أخرى</button>
  </div>
-
  <div class="products" id="products"></div>
  <div class="empty" id="empty">لا توجد منتجات في هذا القسم حالياً.<br>سيتم إضافة المنتجات قريباً بإذن الله.</div>
 </main>
@@ -146,7 +141,6 @@ footer strong{color:var(--gold)}
   <div id="cartItems"><p style="color:#aaa">السلة فارغة حالياً.</p></div>
   <div class="total">المجموع: <span id="total">0</span> دج</div>
  </div>
-
  <div class="checkout">
   <h3>📦 معلومات الزبون والطلب</h3>
   <div class="form-grid">
@@ -208,12 +202,12 @@ footer strong{color:var(--gold)}
 
 <script>
 const productsData = [
- {id:1,name:"قميص رجالي فاخر 1",price:4000,category:"shirts",image:"./IMG_٢٢٦١٢٨_٠٧٤٤١٨.png"},
- {id:2,name:"قميص رجالي فاخر 2",price:4000,category:"shirts",image:"./IMG_٢٢٦١٢٨_٠٧٤٤٣٥.png"},
- {id:3,name:"قميص رجالي فاخر 3",price:4000,category:"shirts",image:"./IMG_٢٠٢٦١٢٨_٠٧٤٥٠٠.png"},
- {id:4,name:"قميص رجالي فاخر 4",price:4000,category:"shirts",image:"./IMG_٢٠٢٦١٢٨_١٨٢٢٤.png"},
- {id:5,name:"قميص رجالي فاخر 5",price:4000,category:"shirts",image:"./IMG_٢٠٢٦١٢٨_١٨٢٣٨.png"},
- {id:6,name:"قميص رجالي فاخر 6",price:4000,category:"shirts",image:"./IMG_٢٠٢٦١٢٨_١٨٢٥٤.png"}
+ {id:1,name:"قميص رجالي فاخر 1",price:4000,category:"shirts",image:"./IMG_226128_074418.png"},
+ {id:2,name:"قميص رجالي فاخر 2",price:4000,category:"shirts",image:"./IMG_226128_074435.png"},
+ {id:3,name:"قميص رجالي فاخر 3",price:4000,category:"shirts",image:"./IMG_2026128_074500.png"},
+ {id:4,name:"قميص رجالي فاخر 4",price:4000,category:"shirts",image:"./IMG_2026128_18224.png"},
+ {id:5,name:"قميص رجالي فاخر 5",price:4000,category:"shirts",image:"./IMG_2026128_18238.png"},
+ {id:6,name:"قميص رجالي فاخر 6",price:4000,category:"shirts",image:"./IMG_2026128_18254.png"}
 ];
 
 let currentCategory = "all";
@@ -224,7 +218,6 @@ function renderProducts(){
  const container = document.getElementById("products");
  const empty = document.getElementById("empty");
  const search = document.getElementById("search").value.trim().toLowerCase();
-
  const filtered = productsData.filter(p => {
   const categoryMatch = currentCategory === "all" || p.category === currentCategory;
   const searchMatch = p.name.toLowerCase().includes(search);
@@ -237,7 +230,6 @@ function renderProducts(){
  filtered.forEach(p => {
   const card = document.createElement("article");
   card.className = "product";
-
   const img = document.createElement("img");
   img.src = p.image;
   img.alt = p.name;
@@ -250,7 +242,6 @@ function renderProducts(){
     '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="250"><rect width="100%" height="100%" fill="#222"/><text x="50%" y="50%" fill="#e8b52b" font-size="18" text-anchor="middle" dominant-baseline="middle">OMDA KINGDOM</text></svg>'
    );
   };
-
   const info = document.createElement("div");
   info.className = "product-info";
 
@@ -265,7 +256,6 @@ function renderProducts(){
   btn.className = "gold-btn";
   btn.textContent = "أضف إلى السلة";
   btn.onclick = () => addToCart(p.id);
-
   info.append(name,price,btn);
   card.append(img,info);
   container.appendChild(card);
@@ -310,7 +300,6 @@ function renderCart(){
  const container = document.getElementById("cartItems");
  const totalElement = document.getElementById("total");
  const countElement = document.getElementById("cartCount");
-
  container.innerHTML = "";
  let total = 0;
  let count = 0;
@@ -324,7 +313,6 @@ function renderCart(){
 
    const row = document.createElement("div");
    row.className = "cart-item";
-
    const details = document.createElement("div");
    const title = document.createElement("strong");
    title.textContent = item.name;
@@ -338,7 +326,6 @@ function renderCart(){
    const minus = document.createElement("button");
    minus.textContent = "−";
    minus.onclick = ()=>changeQuantity(item.id,-1);
-
    const number = document.createElement("span");
    number.textContent = item.quantity;
 
@@ -356,7 +343,6 @@ function renderCart(){
    container.appendChild(row);
   });
  }
-
  totalElement.textContent = total.toLocaleString("en-US");
  countElement.textContent = count;
 }
@@ -366,7 +352,6 @@ function sendOrder(){
   alert("السلة فارغة! أضف منتجاً أولاً.");
   return;
  }
-
  const name = document.getElementById("customerName").value.trim();
  const phone = document.getElementById("customerPhone").value.trim();
  const wilaya = document.getElementById("wilaya").value;
@@ -377,7 +362,6 @@ function sendOrder(){
   alert("يرجى إدخال الاسم ورقم الهاتف والولاية والبلدية.");
   return;
  }
-
  let message = "السلام عليكم، أريد تأكيد هذا الطلب من متجر OMDA KINGDOM:%0A%0A";
  message += "نوع الشراء: " + (orderType==="retail" ? "بالتجزئة" : "بالجملة") + "%0A";
  message += "الاسم: " + name + "%0A";
@@ -386,7 +370,6 @@ function sendOrder(){
  message += "البلدية: " + municipality + "%0A";
  message += "العنوان الإضافي: " + (address || "غير محدد") + "%0A%0A";
  message += "المنتجات:%0A";
-
  cart.forEach(item=>{
   message += "- " + item.name + " × " + item.quantity + " = " +
    (item.price*item.quantity).toLocaleString("en-US") + " دج%0A";
