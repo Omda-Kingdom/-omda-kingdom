@@ -4,9 +4,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="OMDA KINGDOM - متجر المنتجات السعودية في الجزائر">
 <title>OMDA KINGDOM | عمدة المملكة</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZSQJTY9N39"></script>
 <script>
@@ -17,284 +19,627 @@ gtag('config', 'G-ZSQJTY9N39');
 </script>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Amiri',serif}
-
-:root{
---gold:#006C35;
---dark:#080808;
---panel:#151515;
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+font-family:'Tajawal',sans-serif;
 }
 
-body{background:var(--dark);color:white;line-height:2}
-button,input,select,textarea{font-family:'Amiri',serif}
+:root{
+--green:#075c3b;
+--green2:#087b4c;
+--dark:#222;
+--muted:#777;
+--white:#fff;
+--background:#f8faf9;
+--border:#e5e9e6;
+}
+
+body{
+background:var(--background);
+color:var(--dark);
+line-height:1.9;
+}
+
+button,input,select,textarea{
+font-family:'Tajawal',sans-serif;
+}
+
 button{cursor:pointer}
 
 .topbar{
-background:#000;color:#00843D;text-align:center;
-padding:10px;font-size:16px;border-bottom:1px solid #006C35
+background:white;
+color:var(--green);
+text-align:center;
+padding:9px;
+font-size:16px;
+border-bottom:1px solid var(--border);
 }
 
 header{
-position:sticky;top:0;z-index:20;
-background:linear-gradient(120deg,#050505,#202020);
-border-bottom:2px solid #006C35;padding:13px 5%
+position:sticky;
+top:0;
+z-index:20;
+background:white;
+border-bottom:1px solid var(--border);
+padding:13px 4%;
 }
 
 .header-inner{
-max-width:1200px;margin:auto;display:flex;
-align-items:center;justify-content:space-between;
-gap:12px;flex-wrap:wrap
+max-width:1200px;
+margin:auto;
+display:flex;
+flex-direction:column;
+align-items:stretch;
+gap:12px;
 }
 
-.logo{font-size:25px;font-weight:bold;color:#00843D}
-.logo small{display:block;color:#fff;font-size:16px;margin-top:5px}
+.logo{
+text-align:center;
+font-size:28px;
+font-weight:800;
+color:var(--green);
+line-height:1.4;
+}
 
-.header-actions{display:flex;gap:8px;align-items:center}
+.logo small{
+display:block;
+color:#333;
+font-size:17px;
+margin-top:2px;
+}
+
+.header-actions{
+display:flex;
+gap:8px;
+align-items:center;
+width:100%;
+}
 
 .gold-btn{
-background:#006C35;color:white;border:0;
-border-radius:8px;padding:10px 14px;
-font-weight:bold;font-size:16px
+background:var(--green);
+color:white;
+border:0;
+border-radius:8px;
+padding:11px 15px;
+font-weight:bold;
+font-size:16px;
+}
+
+.gold-btn:hover{
+background:var(--green2);
 }
 
 .dark-btn{
-background:#222;color:#fff;border:1px solid #555;
-border-radius:8px;padding:10px 14px;font-size:16px
+background:white;
+color:var(--green);
+border:1px solid var(--green);
+border-radius:8px;
+padding:10px 14px;
+font-size:16px;
 }
 
-.hero,.video-container{width:100%;margin:0;padding:0}
+.search-box{
+width:100%;
+min-width:0;
+flex:1;
+padding:12px 15px;
+background:white;
+color:#222;
+border:2px solid var(--green);
+border-radius:7px;
+outline:none;
+font-size:16px;
+}
+
+.search-box::placeholder{
+color:#888;
+}
+
+/* واجهة الفيديو */
+
+.hero,.video-container{
+width:100%;
+margin:0;
+padding:0;
+}
+
 .video-container{
-position:relative;overflow:hidden;background:#000;
-box-shadow:0 12px 35px rgba(0,0,0,.6)
+position:relative;
+overflow:hidden;
+background:#111;
 }
 
 .video-container video{
-width:100%;height:clamp(250px,55vw,600px);
-object-fit:cover;display:block
+width:100%;
+height:clamp(420px,68vh,720px);
+object-fit:cover;
+display:block;
 }
 
 .video-overlay{
-position:absolute;inset:0;display:flex;
-align-items:center;justify-content:center;
-text-align:center;pointer-events:none;padding:15px
+position:absolute;
+inset:0;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+pointer-events:none;
+padding:15px;
 }
 
 .sale-text{
-color:#fff;font-size:clamp(25px,5vw,52px);
-font-weight:bold;text-shadow:0 3px 15px #000;
-animation:salePopup 3.5s ease-in-out infinite
+color:white;
+font-size:clamp(27px,5vw,52px);
+font-weight:800;
+text-shadow:0 3px 15px #000;
+animation:salePopup 3.5s ease-in-out infinite;
 }
 
 @keyframes salePopup{
 0%{opacity:0;transform:scale(.65) translateY(25px)}
-20%{opacity:1;transform:scale(1.08) translateY(0)}
+20%{opacity:1;transform:scale(1.08)}
 35%,80%{opacity:1;transform:scale(1)}
 100%{opacity:0;transform:scale(.85) translateY(-15px)}
 }
 
+/* بطاقات المميزات - ارتفاع أصغر */
+
 .features{
-max-width:1200px;margin:25px auto;padding:0 12px;
-display:grid;grid-template-columns:repeat(3,1fr);gap:12px
+max-width:1200px;
+margin:20px auto;
+padding:0 12px;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:12px;
 }
 
 .feature{
-background:linear-gradient(145deg,#171717,#090909);
-border:1px solid #006C35;border-radius:12px;
-text-align:center;padding:22px 12px
+background:white;
+border:1px solid var(--border);
+border-radius:12px;
+text-align:center;
+padding:12px 10px;
+box-shadow:0 2px 8px rgba(0,0,0,.035);
 }
 
 .feature strong{
-font-size:22px;color:#00843D;display:block;margin-bottom:12px
+font-size:19px;
+color:var(--green);
+display:block;
+margin-bottom:5px;
 }
 
-.feature p{color:#ddd;font-size:18px}
+.feature p{
+color:#666;
+font-size:15px;
+}
 
-.section{max-width:1200px;margin:25px auto;padding:0 12px}
-.section-title{text-align:center;color:#00843D;font-size:26px;margin-bottom:18px}
+/* المتجر */
+
+.section{
+max-width:1200px;
+margin:28px auto;
+padding:0 12px;
+}
+
+.section-title{
+text-align:center;
+color:var(--green);
+font-size:29px;
+font-weight:800;
+margin-bottom:18px;
+}
 
 .shop-options{
-display:flex;justify-content:center;gap:10px;
-margin:15px 0;flex-wrap:wrap
+display:flex;
+justify-content:center;
+gap:10px;
+margin:15px 0;
+flex-wrap:wrap;
 }
 
-.shop-options button{min-width:135px}
-
-.search-box{
-width:100%;padding:13px;background:#151515;color:#fff;
-border:1px solid #006C35;border-radius:9px;
-margin:10px 0 17px;outline:none;font-size:17px
+.shop-options button{
+min-width:135px;
 }
+
+/* التصنيفات */
 
 .categories{
-display:flex;gap:8px;overflow-x:auto;padding:5px 0 14px
+display:flex;
+gap:9px;
+overflow-x:auto;
+padding:8px 0 16px;
+scrollbar-width:none;
+}
+
+.categories::-webkit-scrollbar{
+display:none;
 }
 
 .category{
-white-space:nowrap;background:#181818;color:#eee;
-border:1px solid #25452F;padding:11px 14px;
-border-radius:9px;font-size:16px
+white-space:nowrap;
+background:white;
+color:#333;
+border:1px solid var(--border);
+padding:10px 15px;
+border-radius:8px;
+font-size:15px;
 }
 
-.category.active{background:#006C35;color:white;font-weight:bold}
+.category.active{
+background:var(--green);
+color:white;
+border-color:var(--green);
+font-weight:bold;
+}
 
-.products{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+/* المنتجات */
+
+.products{
+display:flex;
+flex-direction:row;
+direction:rtl;
+gap:13px;
+overflow-x:auto;
+overflow-y:hidden;
+padding:5px 2px 18px;
+scroll-snap-type:x mandatory;
+-webkit-overflow-scrolling:touch;
+scrollbar-width:thin;
+scrollbar-color:var(--green) #eee;
+}
 
 .product{
-background:#151515;border:1px solid #25452F;
-border-radius:12px;overflow:hidden;transition:.2s
+direction:rtl;
+flex:0 0 225px;
+background:white;
+border:1px solid var(--border);
+border-radius:13px;
+overflow:hidden;
+scroll-snap-align:start;
+box-shadow:0 3px 10px rgba(0,0,0,.06);
+transition:.2s;
 }
 
-.product:hover{transform:translateY(-3px);border-color:#00843D}
+.product:hover{
+transform:translateY(-3px);
+border-color:var(--green);
+}
 
 .product img{
-width:100%;height:260px;object-fit:cover;
-display:block;background:#222
+width:100%;
+height:235px;
+object-fit:cover;
+display:block;
+background:#f1f1f1;
 }
 
-.product-info{padding:13px}
-.product h3{font-size:19px;margin-bottom:10px}
-.price{color:#00843D;font-weight:bold;font-size:19px;margin-bottom:12px}
+.product-info{
+padding:13px;
+}
+
+.product h3{
+color:#222;
+font-size:19px;
+margin-bottom:8px;
+}
+
+/* السعر أصغر */
+
+.price{
+color:var(--green);
+font-weight:800;
+font-size:17px;
+margin-bottom:10px;
+}
 
 .size-label{
-display:block;color:#00843D;font-size:17px;
-font-weight:bold;margin:10px 0 5px
+display:block;
+color:var(--green);
+font-size:16px;
+font-weight:bold;
+margin:10px 0 5px;
 }
 
 .size-select{
-width:100%;padding:10px;background:#090909;
-color:white;border:1px solid #006C35;
-border-radius:7px;font-size:17px;margin-bottom:12px
+width:100%;
+padding:10px;
+background:white;
+color:#222;
+border:1px solid var(--green);
+border-radius:7px;
+font-size:16px;
+margin-bottom:12px;
 }
 
-.product button{width:100%}
+.product button{
+width:100%;
+}
 
 .empty{
-display:none;text-align:center;color:#bbb;
-padding:30px;background:#151515;
-border:1px dashed #006C35;border-radius:10px
+display:none;
+text-align:center;
+color:#777;
+padding:30px;
+background:white;
+border:1px dashed var(--green);
+border-radius:10px;
 }
+
+/* السلة */
 
 .cart-panel,.checkout{
-background:#141414;border:1px solid #006C35;
-border-radius:12px;padding:16px;margin-top:18px
+background:white;
+border:1px solid var(--border);
+border-radius:12px;
+padding:16px;
+margin-top:18px;
 }
 
-.cart-title{color:#00843D;font-size:23px;margin-bottom:14px}
+.cart-title{
+color:var(--green);
+font-size:23px;
+margin-bottom:14px;
+}
 
 .cart-item{
-display:flex;justify-content:space-between;
-align-items:center;gap:10px;border-bottom:1px solid #333;
-padding:12px 0;flex-wrap:wrap
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+border-bottom:1px solid var(--border);
+padding:12px 0;
+flex-wrap:wrap;
 }
 
-.cart-item small{color:#bbb}
-.qty{display:flex;align-items:center;gap:9px}
+.cart-item small{
+color:#777;
+}
+
+.qty{
+display:flex;
+align-items:center;
+gap:9px;
+}
 
 .qty button{
-background:#292929;color:#00843D;
-border:1px solid #006C35;border-radius:5px;
-padding:5px 10px;font-size:17px
+background:#f1f5f2;
+color:var(--green);
+border:1px solid var(--green);
+border-radius:5px;
+padding:5px 10px;
+font-size:17px;
 }
 
 .remove{
-background:#642323;color:#fff;border:0;
-border-radius:5px;padding:6px 9px
+background:#d9364d;
+color:white;
+border:0;
+border-radius:5px;
+padding:6px 9px;
 }
 
-.total{color:#00843D;font-size:22px;font-weight:bold;margin-top:15px}
+.total{
+color:var(--green);
+font-size:22px;
+font-weight:bold;
+margin-top:15px;
+}
 
-.checkout h3{color:#00843D;font-size:22px;margin-bottom:14px}
+/* معلومات الزبون */
 
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.checkout h3{
+color:var(--green);
+font-size:22px;
+margin-bottom:14px;
+}
+
+.form-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
 
 .field{
-width:100%;padding:12px;background:#090909;
-border:1px solid #25452F;color:white;
-border-radius:7px;outline:none;font-size:16px
+width:100%;
+padding:12px;
+background:white;
+border:1px solid #ddd;
+color:#222;
+border-radius:7px;
+outline:none;
+font-size:16px;
 }
 
-.field.full{grid-column:1/-1}
-.checkout label{display:block;color:#ddd;font-size:16px;margin:5px 0}
+.field.full{
+grid-column:1/-1;
+}
+
+.checkout label{
+display:block;
+color:#333;
+font-size:16px;
+margin:5px 0;
+}
 
 .checkout .gold-btn{
-width:100%;margin-top:13px;padding:13px;font-size:18px
+width:100%;
+margin-top:13px;
+padding:13px;
+font-size:18px;
 }
 
-/* زر التعهد */
+/* التعهد */
 
 .pledge-btn{
-width:100%;margin-top:20px;padding:15px;
-background:linear-gradient(120deg,#006C35,#00843D);
-color:white;border:2px solid #46a66c;
-border-radius:10px;font-size:21px;font-weight:bold
+width:100%;
+margin-top:20px;
+padding:15px;
+background:var(--green);
+color:white;
+border:0;
+border-radius:10px;
+font-size:21px;
+font-weight:bold;
 }
 
 .pledge-status{
-display:none;text-align:center;
-color:#62d68b;margin-top:10px;font-size:17px
+display:none;
+text-align:center;
+color:var(--green);
+margin-top:10px;
+font-size:17px;
 }
 
 /* النافذة المنبثقة */
 
 .modal{
-display:none;position:fixed;inset:0;
-background:rgba(0,0,0,.85);z-index:100;
-align-items:center;justify-content:center;padding:18px
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.65);
+z-index:100;
+align-items:center;
+justify-content:center;
+padding:18px;
 }
 
 .modal-box{
-width:100%;max-width:430px;
-background:#151515;border:2px solid #006C35;
-border-radius:16px;padding:25px;text-align:center;
-box-shadow:0 10px 40px #000
+width:100%;
+max-width:430px;
+background:white;
+border:2px solid var(--green);
+border-radius:16px;
+padding:25px;
+text-align:center;
+box-shadow:0 10px 40px rgba(0,0,0,.2);
 }
 
-.modal-box h2{color:#00843D;font-size:25px;margin-bottom:15px}
+.modal-box h2{
+color:var(--green);
+font-size:25px;
+margin-bottom:15px;
+}
 
-.modal-box p{font-size:20px;color:white;line-height:2.2}
+.modal-box p{
+font-size:20px;
+color:#333;
+line-height:2.2;
+}
 
-.modal-box button{width:100%;margin-top:15px;padding:13px;font-size:18px}
+.modal-box button{
+width:100%;
+margin-top:15px;
+padding:13px;
+font-size:18px;
+}
 
-.confirm-btn{background:#006C35;color:white;border:0;border-radius:8px}
+.confirm-btn{
+background:var(--green);
+color:white;
+border:0;
+border-radius:8px;
+}
 
 .cancel-btn{
-background:#292929;color:white;
-border:1px solid #555;border-radius:8px
+background:#eee;
+color:#333;
+border:1px solid #ddd;
+border-radius:8px;
 }
 
 .whatsapp-send:disabled{
-opacity:.4;cursor:not-allowed
+opacity:.4;
+cursor:not-allowed;
 }
+
+/* التذييل */
 
 footer{
-margin-top:35px;background:#000;
-border-top:2px solid #006C35;padding:25px 12px;
-text-align:center;color:#bbb;line-height:2.5;font-size:17px
+margin-top:35px;
+background:white;
+border-top:2px solid var(--green);
+padding:25px 12px;
+text-align:center;
+color:#666;
+line-height:2.5;
+font-size:16px;
 }
 
-footer strong{color:#00843D}
+footer strong{
+color:var(--green);
+}
+
+/* واتساب */
 
 .whatsapp-float{
-position:fixed;bottom:18px;left:15px;
-background:#006C35;color:#fff;padding:13px 16px;
-border-radius:50px;text-decoration:none;
-font-weight:bold;z-index:30;box-shadow:0 3px 15px #000;
-font-size:17px
+position:fixed;
+bottom:18px;
+left:15px;
+background:var(--green);
+color:white;
+padding:13px 16px;
+border-radius:50px;
+text-decoration:none;
+font-weight:bold;
+z-index:30;
+box-shadow:0 3px 15px rgba(0,0,0,.2);
+font-size:17px;
 }
 
+/* الهاتف */
+
 @media(max-width:700px){
-.products{grid-template-columns:repeat(2,1fr);gap:10px}
-.product img{height:190px}
-.features{grid-template-columns:1fr}
-.logo{font-size:21px}
-.form-grid{grid-template-columns:1fr}
-.field.full{grid-column:auto}
-.video-container video{height:260px}
+
+.features{
+grid-template-columns:1fr;
+gap:10px;
+}
+
+.feature{
+padding:10px;
+}
+
+.feature strong{
+font-size:18px;
+margin-bottom:3px;
+}
+
+.feature p{
+font-size:14px;
+}
+
+.form-grid{
+grid-template-columns:1fr;
+}
+
+.field.full{
+grid-column:auto;
+}
+
+.video-container video{
+height:65vh;
+min-height:420px;
+}
+
+.product{
+flex-basis:225px;
+}
+
+.logo{
+font-size:25px;
+}
+
 }
 
 @media(max-width:380px){
-.products{grid-template-columns:1fr}
-.product img{height:260px}
+
+.product{
+flex-basis:205px;
+}
+
 }
 </style>
 </head>
@@ -307,89 +652,147 @@ font-size:17px
 
 <header>
 <div class="header-inner">
+
 <div class="logo">
 OMDA KINGDOM
 <small>عمدة المملكة</small>
 </div>
 
 <div class="header-actions">
-<button class="dark-btn" onclick="document.getElementById('search').focus()">بحث 🔍</button>
-<button class="gold-btn" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">
+
+<input id="search"
+class="search-box"
+type="search"
+placeholder="ابحث عن المنتجات..."
+oninput="renderProducts()">
+
+<button class="gold-btn"
+onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">
 السلة 🛒 <span id="cartCount">0</span>
 </button>
+
 </div>
 </div>
 </header>
 
+<!-- واجهة الفيديو -->
+
 <section class="hero">
 <div class="video-container">
+
 <video autoplay muted loop playsinline preload="auto" poster="./wajiha.png">
 <source src="./wajihavid.mp4" type="video/mp4">
 متصفحك لا يدعم تشغيل الفيديو.
 </video>
+
 <div class="video-overlay">
 <div class="sale-text">تخفيضات كبيرة لأصحاب الجملة</div>
 </div>
+
 </div>
 </section>
 
+<!-- المميزات -->
+
 <section class="features">
+
 <div class="feature">
 <strong>✨ منتجات منتقاة بعناية</strong>
 <p>جودة وأناقة تليق بكم</p>
 </div>
+
 <div class="feature">
 <strong>🚚 توصيل شامل عبر الوطن</strong>
 <p>إلى جميع ولايات الجزائر</p>
 </div>
+
 <div class="feature">
 <strong>⭐ خدمة راقية ومميزة</strong>
 <p>طلب سهل وسريع عبر واتساب</p>
 </div>
+
 </section>
 
+<!-- المنتجات -->
+
 <main class="section">
+
 <h2 class="section-title">تسوق من عمدة المملكة</h2>
 
 <div class="shop-options">
-<button class="gold-btn" id="retailBtn" onclick="setOrderType('retail')">شراء بالتجزئة</button>
-<button class="dark-btn" id="wholesaleBtn" onclick="setOrderType('wholesale')">شراء بالجملة</button>
+
+<button class="gold-btn" id="retailBtn"
+onclick="setOrderType('retail')">
+شراء بالتجزئة
+</button>
+
+<button class="dark-btn" id="wholesaleBtn"
+onclick="setOrderType('wholesale')">
+شراء بالجملة
+</button>
+
 </div>
 
-<input id="search" class="search-box" type="search"
-placeholder="ابحث عن المنتج..." oninput="renderProducts()">
-
 <div class="categories">
-<button class="category active" onclick="setCategory('all',this)">جميع المنتجات</button>
-<button class="category" onclick="setCategory('shirts',this)">👕 أقمصة رجالية فاخرة</button>
-<button class="category" onclick="setCategory('robes',this)">🧕 جلابيب شرعية</button>
-<button class="category" onclick="setCategory('perfumes',this)">🧴 عطور</button>
-<button class="category" onclick="setCategory('incense',this)">🪔 أبخرة</button>
-<button class="category" onclick="setCategory('gifts',this)">🎁 هدايا</button>
-<button class="category" onclick="setCategory('other',this)">✨ منتجات أخرى</button>
+
+<button class="category active"
+onclick="setCategory('all',this)">جميع المنتجات</button>
+
+<button class="category"
+onclick="setCategory('shirts',this)">👕 أقمصة رجالية فاخرة</button>
+
+<button class="category"
+onclick="setCategory('robes',this)">🧕 جلابيب شرعية</button>
+
+<button class="category"
+onclick="setCategory('perfumes',this)">🧴 عطور</button>
+
+<button class="category"
+onclick="setCategory('incense',this)">🪔 أبخرة</button>
+
+<button class="category"
+onclick="setCategory('gifts',this)">🎁 هدايا</button>
+
+<button class="category"
+onclick="setCategory('other',this)">✨ منتجات أخرى</button>
+
 </div>
 
 <div class="products" id="products"></div>
+
 <div class="empty" id="empty">
 لا توجد منتجات في هذا القسم حالياً.
 <br>سيتم إضافة المنتجات قريباً بإذن الله.
 </div>
+
 </main>
+
+<!-- السلة -->
 
 <section class="section" id="cart">
 
 <div class="cart-panel">
+
 <h2 class="cart-title">🛒 سلة المشتريات</h2>
+
 <div id="cartItems">
-<p style="color:#aaa">السلة فارغة حالياً.</p>
-</div>
-<div class="total">المجموع: <span id="total">0</span> دج</div>
+<p style="color:#777">السلة فارغة حالياً.</p>
 </div>
 
+<div class="total">
+المجموع: <span id="total">0</span> دج
+</div>
+
+</div>
+
+<!-- بيانات الزبون -->
+
 <div class="checkout">
+
 <h3>📦 معلومات الزبون والطلب</h3>
 
 <div class="form-grid">
+
 <div>
 <label>الاسم الكامل</label>
 <input class="field" id="customerName" placeholder="أدخل اسمك">
@@ -402,28 +805,69 @@ placeholder="ابحث عن المنتج..." oninput="renderProducts()">
 
 <div>
 <label>الولاية</label>
+
 <select class="field" id="wilaya">
+
 <option value="">اختر الولاية</option>
-<option>أدرار</option><option>الشلف</option><option>الأغواط</option>
-<option>أم البواقي</option><option>باتنة</option><option>بجاية</option>
-<option>بسكرة</option><option>بشار</option><option>البليدة</option>
-<option>البويرة</option><option>تمنراست</option><option>تبسة</option>
-<option>تلمسان</option><option>تيارت</option><option>تيزي وزو</option>
-<option>الجزائر</option><option>الجلفة</option><option>جيجل</option>
-<option>سطيف</option><option>سعيدة</option><option>سكيكدة</option>
-<option>سيدي بلعباس</option><option>عنابة</option><option>قالمة</option>
-<option>قسنطينة</option><option>المدية</option><option>مستغانم</option>
-<option>المسيلة</option><option>معسكر</option><option>ورقلة</option>
-<option>وهران</option><option>البيض</option><option>إليزي</option>
-<option>برج بوعريريج</option><option>بومرداس</option><option>الطارف</option>
-<option>تندوف</option><option>تيسمسيلت</option><option>الوادي</option>
-<option>خنشلة</option><option>سوق أهراس</option><option>تيبازة</option>
-<option>ميلة</option><option>عين الدفلى</option><option>النعامة</option>
-<option>عين تموشنت</option><option>غرداية</option><option>غليزان</option>
-<option>تيميمون</option><option>برج باجي مختار</option><option>أولاد جلال</option>
-<option>بني عباس</option><option>عين صالح</option><option>عين قزام</option>
-<option>تقرت</option><option>جانت</option><option>المغير</option>
+<option>أدرار</option>
+<option>الشلف</option>
+<option>الأغواط</option>
+<option>أم البواقي</option>
+<option>باتنة</option>
+<option>بجاية</option>
+<option>بسكرة</option>
+<option>بشار</option>
+<option>البليدة</option>
+<option>البويرة</option>
+<option>تمنراست</option>
+<option>تبسة</option>
+<option>تلمسان</option>
+<option>تيارت</option>
+<option>تيزي وزو</option>
+<option>الجزائر</option>
+<option>الجلفة</option>
+<option>جيجل</option>
+<option>سطيف</option>
+<option>سعيدة</option>
+<option>سكيكدة</option>
+<option>سيدي بلعباس</option>
+<option>عنابة</option>
+<option>قالمة</option>
+<option>قسنطينة</option>
+<option>المدية</option>
+<option>مستغانم</option>
+<option>المسيلة</option>
+<option>معسكر</option>
+<option>ورقلة</option>
+<option>وهران</option>
+<option>البيض</option>
+<option>إليزي</option>
+<option>برج بوعريريج</option>
+<option>بومرداس</option>
+<option>الطارف</option>
+<option>تندوف</option>
+<option>تيسمسيلت</option>
+<option>الوادي</option>
+<option>خنشلة</option>
+<option>سوق أهراس</option>
+<option>تيبازة</option>
+<option>ميلة</option>
+<option>عين الدفلى</option>
+<option>النعامة</option>
+<option>عين تموشنت</option>
+<option>غرداية</option>
+<option>غليزان</option>
+<option>تيميمون</option>
+<option>برج باجي مختار</option>
+<option>أولاد جلال</option>
+<option>بني عباس</option>
+<option>عين صالح</option>
+<option>عين قزام</option>
+<option>تقرت</option>
+<option>جانت</option>
+<option>المغير</option>
 <option>المنيعة</option>
+
 </select>
 </div>
 
@@ -433,13 +877,16 @@ placeholder="ابحث عن المنتج..." oninput="renderProducts()">
 </div>
 
 <div class="field full" style="border:0;padding:0;background:none">
+
 <label>العنوان الإضافي (اختياري)</label>
+
 <textarea class="field" id="address" rows="2"
 placeholder="الحي، الشارع، تفاصيل إضافية..."></textarea>
-</div>
+
 </div>
 
-<!-- زر التعهد -->
+</div>
+
 <button type="button" class="pledge-btn" onclick="openPledge()">
 ✍️ أتعهد بأخذ المنتجات
 </button>
@@ -448,7 +895,6 @@ placeholder="الحي، الشارع، تفاصيل إضافية..."></textarea>
 ✓ تم تأكيد التعهد بنجاح
 </div>
 
-<!-- زر إرسال واتساب -->
 <button class="gold-btn whatsapp-send" id="sendBtn"
 onclick="sendOrder()" disabled>
 إرسال الطلب عبر واتساب
@@ -457,42 +903,68 @@ onclick="sendOrder()" disabled>
 </div>
 </section>
 
-<!-- نافذة التعهد المنبثقة -->
+<!-- نافذة التعهد -->
 
 <div class="modal" id="pledgeModal">
+
 <div class="modal-box">
+
 <h2>تأكيد التعهد</h2>
+
 <p>
 أتعهد بأخذ المنتجات التي طلبتها،
 وأؤكد جدية طلبي والتزامي باستلام المنتجات.
 </p>
+
 <button class="confirm-btn" onclick="confirmPledge()">
 أوافق وأؤكد التعهد ✓
 </button>
+
 <button class="cancel-btn" onclick="closePledge()">
 إلغاء
 </button>
+
 </div>
 </div>
+
+<!-- التذييل -->
 
 <footer>
+
 <strong>OMDA KINGDOM | عمدة المملكة</strong>
+
 <p>متجر المنتجات السعودية الأصلية في الجزائر</p>
+
 <p>للطلب والاستفسار: 0652118560</p>
+
 <p>جميع الحقوق محفوظة © عمدة المملكة</p>
+
 </footer>
 
-<a class="whatsapp-float" href="https://wa.me/213652118560"
-target="_blank" rel="noopener">واتساب</a>
+<a class="whatsapp-float"
+href="https://wa.me/213652118560"
+target="_blank" rel="noopener">
+واتساب
+</a>
 
 <script>
+
+/* بيانات المنتجات */
+
 const productsData = [
+
 {id:1,name:"قميص رجالي فاخر 1",price:4000,category:"shirts",image:"./IMG_٢٠٢٦١٢٢٨_٠٧٤٤١٨.png"},
+
 {id:2,name:"قميص رجالي فاخر 2",price:4000,category:"shirts",image:"./IMG_٢٠٢٦١٢٢٨_٠٧٤٤٣٥.png"},
+
 {id:3,name:"قميص رجالي فاخر 3",price:4000,category:"shirts",image:"./IMG_٢٠٢٦١٢٢٨_٠٧٤٥٠٠.png"},
+
 {id:4,name:"قميص رجالي فاخر 4",price:4000,category:"shirts",image:"./IMG_٢٠٢٦١٢٢٨_١٨٢٠٢٤.png"},
+
 {id:5,name:"قميص رجالي فاخر 5",price:4000,category:"shirts",image:"./IMG_٢٠٢٦١٢٢٨_١٨٢٠٣٨.png"},
+
 {id:6,name:"قميص رجالي فاخر 6",price:4000,category:"shirts",image:"./IMG_٢٠٢٦١٢٢٨_١٨٢٠٥٤.png"}
+
 ];
 
 let currentCategory="all";
@@ -500,9 +972,13 @@ let orderType="retail";
 let cart=[];
 let pledgeConfirmed=false;
 
+/* عرض المنتجات */
+
 function renderProducts(){
+
 const container=document.getElementById("products");
 const empty=document.getElementById("empty");
+
 const search=document.getElementById("search").value.trim().toLowerCase();
 
 const filtered=productsData.filter(p=>
@@ -514,6 +990,7 @@ container.innerHTML="";
 empty.style.display=filtered.length?"none":"block";
 
 filtered.forEach(p=>{
+
 const card=document.createElement("article");
 card.className="product";
 
@@ -521,11 +998,15 @@ const img=document.createElement("img");
 img.src=p.image;
 img.alt=p.name;
 img.loading="lazy";
+
 img.onerror=function(){
+
 this.onerror=null;
+
 this.src="data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(
-'<svg xmlns="http://www.w3.org/2000/svg" width="300" height="250"><rect width="100%" height="100%" fill="#222"/><text x="50%" y="50%" fill="#00843D" font-size="18" text-anchor="middle" dominant-baseline="middle">OMDA KINGDOM</text></svg>'
+'<svg xmlns="http://www.w3.org/2000/svg" width="300" height="250"><rect width="100%" height="100%" fill="#f1f1f1"/><text x="50%" y="50%" fill="#075c3b" font-size="18" text-anchor="middle" dominant-baseline="middle">OMDA KINGDOM</text></svg>'
 );
+
 };
 
 const info=document.createElement("div");
@@ -543,12 +1024,14 @@ info.append(name,price);
 let sizeSelect=null;
 
 if(p.category==="shirts"){
+
 const sizeLabel=document.createElement("label");
 sizeLabel.className="size-label";
 sizeLabel.textContent="اختر مقاس القميص:";
 
 sizeSelect=document.createElement("select");
 sizeSelect.className="size-select";
+
 sizeSelect.innerHTML=
 '<option value="">اختر المقاس</option>'+
 ['52','54','56','58','60'].map(s=>
@@ -556,12 +1039,15 @@ sizeSelect.innerHTML=
 ).join('');
 
 info.append(sizeLabel,sizeSelect);
+
 }
 
 const btn=document.createElement("button");
 btn.className="gold-btn";
 btn.textContent="أضف إلى السلة";
+
 btn.onclick=()=>{
+
 const size=sizeSelect?sizeSelect.value:"";
 
 if(p.category==="shirts"&&!size){
@@ -570,66 +1056,113 @@ return;
 }
 
 addToCart(p.id,size);
+
 };
 
 info.append(btn);
 card.append(img,info);
 container.appendChild(card);
+
 });
+
 }
+
+/* التصنيفات */
 
 function setCategory(category,button){
+
 currentCategory=category;
-document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
+
+document.querySelectorAll(".category").forEach(b=>
+b.classList.remove("active")
+);
+
 button.classList.add("active");
+
 renderProducts();
+
 }
+
+/* نوع الشراء */
 
 function setOrderType(type){
+
 orderType=type;
-document.getElementById("retailBtn").className=type==="retail"?"gold-btn":"dark-btn";
-document.getElementById("wholesaleBtn").className=type==="wholesale"?"gold-btn":"dark-btn";
+
+document.getElementById("retailBtn").className=
+type==="retail"?"gold-btn":"dark-btn";
+
+document.getElementById("wholesaleBtn").className=
+type==="wholesale"?"gold-btn":"dark-btn";
+
 }
 
+/* إضافة للسلة */
+
 function addToCart(id,size){
+
 const product=productsData.find(p=>p.id===id);
+
 const found=cart.find(item=>item.id===id&&item.size===size);
 
 if(found)found.quantity++;
 else cart.push({...product,size,quantity:1});
 
 renderCart();
+
 }
 
+/* تعديل الكمية */
+
 function changeQuantity(id,size,change){
+
 const item=cart.find(p=>p.id===id&&p.size===size);
+
 if(!item)return;
 
 item.quantity+=change;
+
 if(item.quantity<=0){
+
 cart=cart.filter(p=>!(p.id===id&&p.size===size));
+
 }
+
 renderCart();
+
 }
+
+/* حذف منتج */
 
 function removeItem(id,size){
+
 cart=cart.filter(p=>!(p.id===id&&p.size===size));
+
 renderCart();
+
 }
 
+/* تحديث السلة */
+
 function renderCart(){
+
 const container=document.getElementById("cartItems");
 const totalElement=document.getElementById("total");
 const countElement=document.getElementById("cartCount");
 
 container.innerHTML="";
+
 let total=0;
 let count=0;
 
 if(cart.length===0){
-container.innerHTML='<p style="color:#aaa">السلة فارغة حالياً.</p>';
+
+container.innerHTML='<p style="color:#777">السلة فارغة حالياً.</p>';
+
 }else{
+
 cart.forEach(item=>{
+
 total+=item.price*item.quantity;
 count+=item.quantity;
 
@@ -637,11 +1170,14 @@ const row=document.createElement("div");
 row.className="cart-item";
 
 const details=document.createElement("div");
+
 const title=document.createElement("strong");
 title.textContent=item.name;
 
 const sub=document.createElement("small");
-sub.textContent=" — "+item.price.toLocaleString("en-US")+" دج"+
+
+sub.textContent=" — "+
+item.price.toLocaleString("en-US")+" دج"+
 (item.size?" | المقاس: "+item.size:"");
 
 details.append(title,sub);
@@ -666,34 +1202,50 @@ remove.textContent="حذف";
 remove.onclick=()=>removeItem(item.id,item.size);
 
 controls.append(minus,number,plus,remove);
+
 row.append(details,controls);
+
 container.appendChild(row);
+
 });
+
 }
 
 totalElement.textContent=total.toLocaleString("en-US");
 countElement.textContent=count;
+
 }
 
 /* التعهد */
 
 function openPledge(){
+
 document.getElementById("pledgeModal").style.display="flex";
+
 }
 
 function closePledge(){
+
 document.getElementById("pledgeModal").style.display="none";
+
 }
 
 function confirmPledge(){
+
 pledgeConfirmed=true;
+
 document.getElementById("pledgeModal").style.display="none";
+
 document.getElementById("pledgeStatus").style.display="block";
 
 const btn=document.getElementById("sendBtn");
+
 btn.disabled=false;
 btn.textContent="✓ إرسال الطلب عبر واتساب";
+
 }
+
+/* إرسال الطلب */
 
 function sendOrder(){
 
@@ -721,6 +1273,7 @@ return;
 let message="السلام عليكم، أريد تأكيد هذا الطلب من متجر OMDA KINGDOM:\n\n";
 
 message+="نوع الشراء: "+(orderType==="retail"?"بالتجزئة":"بالجملة")+"\n";
+
 message+="الاسم: "+name+"\n";
 message+="الهاتف: "+phone+"\n";
 message+="الولاية: "+wilaya+"\n";
@@ -731,23 +1284,33 @@ message+="التعهد: أؤكد التزامي بأخذ المنتجات الم
 message+="المنتجات:\n";
 
 cart.forEach(item=>{
+
 message+="- "+item.name+
 (item.size?" | المقاس: "+item.size:"")+
 " × "+item.quantity+" = "+
 (item.price*item.quantity).toLocaleString("en-US")+" دج\n";
+
 });
 
-const total=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
+const total=cart.reduce((sum,item)=>
+sum+item.price*item.quantity,0
+);
 
 message+="\nالمجموع: "+total.toLocaleString("en-US")+" دج";
+
 message+="\n\nيرجى تأكيد الطلب ومعلومات التوصيل. شكراً لكم.";
 
 const url="https://wa.me/213652118560?text="+encodeURIComponent(message);
+
 window.open(url,"_blank");
+
 }
+
+/* تشغيل المتجر */
 
 renderProducts();
 renderCart();
+
 </script>
 
 </body>
