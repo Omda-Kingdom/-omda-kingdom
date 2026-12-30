@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>OMDA KINGDOM | عمدة المملكة</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
@@ -27,7 +28,6 @@ font-family:'Amiri',serif;
 --gold:#006C35;
 --dark:#080808;
 --panel:#151515;
---muted:#aaa;
 }
 
 body{
@@ -40,7 +40,9 @@ button,input,select,textarea{
 font-family:'Amiri',serif;
 }
 
-button{cursor:pointer}
+button{
+cursor:pointer;
+}
 
 .topbar{
 background:#000;
@@ -108,28 +110,32 @@ padding:10px 14px;
 font-size:16px;
 }
 
-/* الفيديو */
+/* واجهة الفيديو بدون إطار وبعرض الشاشة */
 
 .hero{
-max-width:1200px;
-margin:18px auto;
-padding:0 12px;
+width:100%;
+margin:0;
+padding:0;
 }
 
 .video-container{
 position:relative;
+width:100%;
 overflow:hidden;
-border-radius:13px;
-border:1px solid #006C35;
-background:#171717;
+border:0;
+border-radius:0;
+background:#000;
+box-shadow:0 12px 35px rgba(0,0,0,.6);
 }
 
 .video-container video{
 width:100%;
-height:350px;
+height:clamp(250px,55vw,600px);
 object-fit:cover;
 display:block;
 }
+
+/* العبارة المنبثقة فوق الفيديو */
 
 .video-overlay{
 position:absolute;
@@ -144,9 +150,9 @@ padding:15px;
 
 .sale-text{
 color:#fff;
-font-size:clamp(25px,4vw,48px);
+font-size:clamp(25px,5vw,52px);
 font-weight:bold;
-text-shadow:0 3px 12px rgba(0,0,0,.95);
+text-shadow:0 3px 15px #000;
 animation:salePopup 3.5s ease-in-out infinite;
 }
 
@@ -161,7 +167,7 @@ transform:scale(1.08) translateY(0);
 }
 35%,80%{
 opacity:1;
-transform:scale(1) translateY(0);
+transform:scale(1);
 }
 100%{
 opacity:0;
@@ -173,7 +179,7 @@ transform:scale(.85) translateY(-15px);
 
 .features{
 max-width:1200px;
-margin:18px auto;
+margin:25px auto;
 padding:0 12px;
 display:grid;
 grid-template-columns:repeat(3,1fr);
@@ -376,8 +382,6 @@ border-radius:5px;
 padding:6px 9px;
 }
 
-/* المجموع */
-
 .total{
 color:#00843D;
 font-size:22px;
@@ -477,10 +481,6 @@ height:190px;
 grid-template-columns:1fr;
 }
 
-.video-container video{
-height:200px;
-}
-
 .logo{
 font-size:21px;
 }
@@ -499,6 +499,10 @@ font-size:22px;
 
 .feature p{
 font-size:17px;
+}
+
+.video-container video{
+height:260px;
 }
 }
 
@@ -544,12 +548,12 @@ OMDA KINGDOM
 </div>
 </header>
 
-<!-- فيديو الواجهة: يعمل مرة واحدة فقط -->
+<!-- فيديو الواجهة -->
 
 <section class="hero">
 <div class="video-container">
 
-<video autoplay muted playsinline preload="auto" poster="./wajiha.png">
+<video autoplay muted loop playsinline preload="auto" poster="./wajiha.png">
 <source src="./wajihavid.mp4" type="video/mp4">
 متصفحك لا يدعم تشغيل الفيديو.
 </video>
@@ -562,6 +566,8 @@ OMDA KINGDOM
 
 </div>
 </section>
+
+<!-- مميزات المتجر -->
 
 <section class="features">
 
@@ -581,6 +587,8 @@ OMDA KINGDOM
 </div>
 
 </section>
+
+<!-- قسم المنتجات -->
 
 <main class="section">
 
@@ -602,7 +610,7 @@ OMDA KINGDOM
 placeholder="ابحث عن المنتج..."
 oninput="renderProducts()">
 
-<div class="categories" id="categories">
+<div class="categories">
 
 <button class="category active" onclick="setCategory('all',this)">
 جميع المنتجات
@@ -644,6 +652,8 @@ oninput="renderProducts()">
 
 </main>
 
+<!-- سلة المشتريات -->
+
 <section class="section" id="cart">
 
 <div class="cart-panel">
@@ -659,6 +669,8 @@ oninput="renderProducts()">
 </div>
 
 </div>
+
+<!-- بيانات الزبون -->
 
 <div class="checkout">
 
@@ -678,8 +690,8 @@ oninput="renderProducts()">
 
 <div>
 <label>الولاية</label>
-
 <select class="field" id="wilaya">
+
 <option value="">اختر الولاية</option>
 <option>أدرار</option>
 <option>الشلف</option>
@@ -739,6 +751,7 @@ oninput="renderProducts()">
 <option>جانت</option>
 <option>المغير</option>
 <option>المنيعة</option>
+
 </select>
 </div>
 
@@ -992,10 +1005,8 @@ countElement.textContent=count;
 function sendOrder(){
 
 if(cart.length===0){
-
 alert("السلة فارغة! أضف منتجاً أولاً.");
 return;
-
 }
 
 const name=document.getElementById("customerName").value.trim();
@@ -1005,10 +1016,8 @@ const municipality=document.getElementById("municipality").value.trim();
 const address=document.getElementById("address").value.trim();
 
 if(!name||!phone||!wilaya||!municipality){
-
 alert("يرجى إدخال الاسم ورقم الهاتف والولاية والبلدية.");
 return;
-
 }
 
 let message="السلام عليكم، أريد تأكيد هذا الطلب من متجر OMDA KINGDOM:\n\n";
@@ -1022,16 +1031,13 @@ message+="العنوان الإضافي: "+(address||"غير محدد")+"\n\n";
 message+="المنتجات:\n";
 
 cart.forEach(item=>{
-
 message+="- "+item.name+" × "+item.quantity+" = "+
 (item.price*item.quantity).toLocaleString("en-US")+" دج\n";
-
 });
 
 const total=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
 
 message+="\nالمجموع: "+total.toLocaleString("en-US")+" دج";
-
 message+="\n\nيرجى تأكيد الطلب ومعلومات التوصيل. شكراً لكم.";
 
 const url="https://wa.me/213652118560?text="+encodeURIComponent(message);
