@@ -8,7 +8,7 @@
 <meta name="description" content="OMDA KINGDOM - متجر المنتجات السعودية في الجزائر">
 <title>OMDA KINGDOM | عمدة المملكة</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZSQJTY9N39"></script>
 <script>
@@ -48,18 +48,6 @@ font-family:'Tajawal',sans-serif;
 
 button{cursor:pointer}
 
-/* الشريط العلوي المصغر */
-
-.topbar{
-background:white;
-color:var(--green);
-text-align:center;
-padding:3px 8px;
-font-size:12px;
-border-bottom:1px solid var(--border);
-line-height:1.5;
-}
-
 /* رأس المتجر المصغر */
 
 header{
@@ -68,7 +56,7 @@ top:0;
 z-index:20;
 background:white;
 border-bottom:1px solid var(--border);
-padding:6px 4%;
+padding:2px 2%;
 }
 
 .header-inner{
@@ -77,27 +65,65 @@ margin:auto;
 display:flex;
 flex-direction:column;
 align-items:stretch;
-gap:5px;
+gap:1px;
+}
+
+.logo-area{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:12px;
 }
 
 .logo{
 text-align:center;
-font-size:22px;
+font-size:19px;
 font-weight:800;
 color:var(--green);
-line-height:1.25;
+line-height:1.1;
+letter-spacing:.5px;
 }
 
 .logo small{
 display:block;
-color:#333;
-font-size:14px;
+font-family:'Amiri',serif;
+font-size:22px;
+font-weight:700;
+color:#222;
+line-height:1.05;
 margin-top:0;
+}
+
+/* أزرار الأعلام */
+
+.country-flags{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:5px;
+}
+
+.flag-btn{
+width:35px;
+height:29px;
+display:flex;
+align-items:center;
+justify-content:center;
+background:#fff;
+border:1px solid #e5e5e5;
+border-radius:6px;
+font-size:19px;
+padding:2px;
+}
+
+.flag-btn:hover{
+border-color:var(--green);
+background:#f5faf7;
 }
 
 .header-actions{
 display:flex;
-gap:7px;
+gap:5px;
 align-items:center;
 width:100%;
 }
@@ -107,7 +133,7 @@ background:var(--green);
 color:white;
 border:0;
 border-radius:8px;
-padding:8px 12px;
+padding:7px 12px;
 font-weight:bold;
 font-size:14px;
 }
@@ -121,21 +147,29 @@ background:white;
 color:var(--green);
 border:1px solid var(--green);
 border-radius:8px;
-padding:8px 12px;
+padding:7px 12px;
 font-size:14px;
 }
+
+/* شريط البحث المصغر */
 
 .search-box{
 width:100%;
 min-width:0;
 flex:1;
-padding:8px 12px;
+padding:5px 10px;
 background:white;
 color:#222;
-border:2px solid var(--green);
+border:1px solid #d9dedb;
 border-radius:7px;
 outline:none;
-font-size:14px;
+font-size:13px;
+transition:.2s;
+}
+
+.search-box:focus{
+border-color:#aeb8b1;
+box-shadow:0 0 0 2px rgba(0,0,0,.03);
 }
 
 .search-box::placeholder{
@@ -330,8 +364,6 @@ color:#222;
 font-size:19px;
 margin-bottom:8px;
 }
-
-/* سعر المنتجات بخط أصغر */
 
 .price{
 color:var(--green);
@@ -598,34 +630,39 @@ font-size:17px;
 
 @media(max-width:700px){
 
-.topbar{
-padding:3px 6px;
-font-size:11px;
-}
-
 header{
-padding:5px 4%;
+padding:2px 2%;
 }
 
 .header-inner{
-gap:5px;
+gap:1px;
+}
+
+.logo-area{
+gap:9px;
 }
 
 .logo{
-font-size:21px;
+font-size:18px;
 }
 
 .logo small{
-font-size:13px;
+font-size:21px;
+}
+
+.flag-btn{
+width:32px;
+height:27px;
+font-size:17px;
 }
 
 .header-actions{
-gap:6px;
+gap:4px;
 }
 
 .search-box{
-padding:7px 9px;
-font-size:13px;
+padding:5px 8px;
+font-size:12px;
 }
 
 .gold-btn,.dark-btn{
@@ -668,10 +705,6 @@ grid-column:auto;
 flex-basis:225px;
 }
 
-.logo{
-font-size:21px;
-}
-
 }
 
 @media(max-width:380px){
@@ -685,22 +718,35 @@ height:65vh;
 min-height:400px;
 }
 
+.logo{
+font-size:17px;
+}
+
+.logo small{
+font-size:19px;
+}
+
 }
 </style>
 </head>
 
 <body>
 
-<div class="topbar">
-مرحباً بكم في OMDA KINGDOM — عمدة المملكة ✨
-</div>
-
 <header>
 <div class="header-inner">
+
+<div class="logo-area">
 
 <div class="logo">
 OMDA KINGDOM
 <small>عمدة المملكة</small>
+</div>
+
+<div class="country-flags">
+<button class="flag-btn" type="button" title="المملكة العربية السعودية">🇸🇦</button>
+<button class="flag-btn" type="button" title="الجزائر">🇩🇿</button>
+</div>
+
 </div>
 
 <div class="header-actions">
