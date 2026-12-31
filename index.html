@@ -8,6 +8,8 @@
 <meta name="description" content="OMDA KINGDOM - متجر المنتجات السعودية في الجزائر">
 <title>OMDA KINGDOM | عمدة المملكة</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZSQJTY9N39"></script>
@@ -48,7 +50,7 @@ font-family:'Tajawal',sans-serif;
 
 button{cursor:pointer}
 
-/* رأس المتجر المصغر */
+/* رأس المتجر */
 
 header{
 position:sticky;
@@ -56,7 +58,7 @@ top:0;
 z-index:20;
 background:white;
 border-bottom:1px solid var(--border);
-padding:2px 2%;
+padding:5px 2%;
 }
 
 .header-inner{
@@ -65,55 +67,56 @@ margin:auto;
 display:flex;
 flex-direction:column;
 align-items:stretch;
-gap:1px;
+gap:5px;
 }
 
 .logo-area{
 display:flex;
 align-items:center;
 justify-content:center;
-gap:12px;
+gap:8px;
+width:100%;
 }
 
 .logo{
 text-align:center;
-font-size:19px;
-font-weight:800;
-color:var(--green);
-line-height:1.1;
-letter-spacing:.5px;
+font-family:'Amiri',serif;
+font-size:clamp(12px,4.5vw,25px);
+font-weight:700;
+color:#222;
+line-height:1.3;
+white-space:nowrap;
 }
 
 .logo small{
-display:block;
+display:inline;
 font-family:'Amiri',serif;
-font-size:22px;
+font-size:inherit;
 font-weight:700;
 color:#222;
-line-height:1.05;
-margin-top:0;
+white-space:nowrap;
+line-height:inherit;
 }
-
-/* أزرار الأعلام */
 
 .country-flags{
 display:flex;
 align-items:center;
 justify-content:center;
-gap:5px;
+gap:4px;
+flex-shrink:0;
 }
 
 .flag-btn{
-width:35px;
-height:29px;
+width:31px;
+height:25px;
 display:flex;
 align-items:center;
 justify-content:center;
 background:#fff;
 border:1px solid #e5e5e5;
-border-radius:6px;
-font-size:19px;
-padding:2px;
+border-radius:4px;
+font-size:17px;
+padding:1px;
 }
 
 .flag-btn:hover{
@@ -121,11 +124,44 @@ border-color:var(--green);
 background:#f5faf7;
 }
 
+/* البحث والسلة */
+
 .header-actions{
 display:flex;
-gap:5px;
 align-items:center;
+gap:7px;
 width:100%;
+}
+
+.search-box{
+width:100%;
+min-width:0;
+flex:1;
+padding:6px 10px;
+background:white;
+color:#222;
+border:1px solid #d9dedb;
+border-radius:7px;
+outline:none;
+font-size:13px;
+transition:.2s;
+}
+
+.search-box:focus{
+border-color:#aeb8b1;
+box-shadow:0 0 0 2px rgba(0,0,0,.03);
+}
+
+.search-box::placeholder{
+color:#888;
+}
+
+.cart-stack{
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:3px;
+flex-shrink:0;
 }
 
 .gold-btn{
@@ -151,31 +187,6 @@ padding:7px 12px;
 font-size:14px;
 }
 
-/* شريط البحث المصغر */
-
-.search-box{
-width:100%;
-min-width:0;
-flex:1;
-padding:5px 10px;
-background:white;
-color:#222;
-border:1px solid #d9dedb;
-border-radius:7px;
-outline:none;
-font-size:13px;
-transition:.2s;
-}
-
-.search-box:focus{
-border-color:#aeb8b1;
-box-shadow:0 0 0 2px rgba(0,0,0,.03);
-}
-
-.search-box::placeholder{
-color:#888;
-}
-
 /* فيديو الواجهة */
 
 .hero,.video-container{
@@ -195,6 +206,22 @@ width:100%;
 height:clamp(450px,75vh,760px);
 object-fit:cover;
 display:block;
+background:#111;
+}
+
+.video-poster{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+object-fit:cover;
+z-index:1;
+transition:opacity .35s ease;
+pointer-events:none;
+}
+
+.video-container.video-ready .video-poster{
+opacity:0;
 }
 
 .video-overlay{
@@ -206,6 +233,7 @@ justify-content:center;
 text-align:center;
 pointer-events:none;
 padding:15px;
+z-index:2;
 }
 
 .sale-text{
@@ -223,7 +251,7 @@ animation:salePopup 3.5s ease-in-out infinite;
 100%{opacity:0;transform:scale(.85) translateY(-15px)}
 }
 
-/* بطاقات المميزات */
+/* المميزات */
 
 .features{
 max-width:1200px;
@@ -335,7 +363,7 @@ direction:rtl;
 flex:0 0 225px;
 background:white;
 border:1px solid var(--border);
-border-radius:13px;
+border-radius:0;
 overflow:hidden;
 scroll-snap-align:start;
 box-shadow:0 3px 10px rgba(0,0,0,.06);
@@ -349,10 +377,12 @@ border-color:var(--green);
 
 .product img{
 width:100%;
-height:235px;
-object-fit:cover;
+height:210px;
+padding:12px;
+object-fit:contain;
 display:block;
-background:#f1f1f1;
+background:#fff;
+border-radius:0;
 }
 
 .product-info{
@@ -361,7 +391,8 @@ padding:13px;
 
 .product h3{
 color:#222;
-font-size:19px;
+font-size:14px;
+font-weight:600;
 margin-bottom:8px;
 }
 
@@ -403,6 +434,17 @@ padding:30px;
 background:white;
 border:1px dashed var(--green);
 border-radius:10px;
+}
+
+/* زر حركة المنتجات */
+
+.slider-controls{
+text-align:center;
+margin:5px 0 15px;
+}
+
+.slider-controls button{
+min-width:180px;
 }
 
 /* السلة */
@@ -584,7 +626,6 @@ border-radius:8px;
 background:#eee;
 color:#333;
 border:1px solid #ddd;
-border-radius:8px;
 }
 
 .whatsapp-send:disabled{
@@ -631,29 +672,29 @@ font-size:17px;
 @media(max-width:700px){
 
 header{
-padding:2px 2%;
+padding:4px 2%;
 }
 
 .header-inner{
-gap:1px;
+gap:4px;
 }
 
 .logo-area{
-gap:9px;
+gap:5px;
 }
 
 .logo{
-font-size:18px;
+font-size:clamp(11px,3.8vw,20px);
 }
 
 .logo small{
-font-size:21px;
+font-size:inherit;
 }
 
 .flag-btn{
-width:32px;
-height:27px;
-font-size:17px;
+width:26px;
+height:23px;
+font-size:15px;
 }
 
 .header-actions{
@@ -661,12 +702,12 @@ gap:4px;
 }
 
 .search-box{
-padding:5px 8px;
+padding:5px;
 font-size:12px;
 }
 
 .gold-btn,.dark-btn{
-padding:7px 10px;
+padding:7px 9px;
 font-size:13px;
 }
 
@@ -702,7 +743,12 @@ grid-column:auto;
 }
 
 .product{
-flex-basis:225px;
+flex-basis:205px;
+}
+
+.product img{
+height:190px;
+padding:10px;
 }
 
 }
@@ -710,7 +756,7 @@ flex-basis:225px;
 @media(max-width:380px){
 
 .product{
-flex-basis:205px;
+flex-basis:190px;
 }
 
 .video-container video{
@@ -719,14 +765,31 @@ min-height:400px;
 }
 
 .logo{
-font-size:17px;
+font-size:11px;
 }
 
 .logo small{
-font-size:19px;
+font-size:inherit;
+}
+
+.logo-area{
+gap:3px;
+}
+
+.flag-btn{
+width:23px;
+height:22px;
+font-size:13px;
 }
 
 }
+
+/* حماية العبارة والعلمين من النزول إلى سطر ثان */
+
+.logo-area{
+flex-wrap:nowrap;
+}
+
 </style>
 </head>
 
@@ -738,8 +801,7 @@ font-size:19px;
 <div class="logo-area">
 
 <div class="logo">
-OMDA KINGDOM
-<small>عمدة المملكة</small>
+عمدة المملكة <small>الأصالة السعودية بين يديك في الجزائر</small>
 </div>
 
 <div class="country-flags">
@@ -757,10 +819,14 @@ type="search"
 placeholder="ابحث عن المنتجات..."
 oninput="renderProducts()">
 
+<div class="cart-stack">
+
 <button class="gold-btn"
 onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">
 السلة 🛒 <span id="cartCount">0</span>
 </button>
+
+</div>
 
 </div>
 </div>
@@ -769,12 +835,27 @@ onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">
 <!-- واجهة الفيديو -->
 
 <section class="hero">
-<div class="video-container">
+<div class="video-container" id="videoContainer">
 
-<video autoplay muted loop playsinline preload="auto" poster="./wajiha.png">
+<video
+id="heroVideo"
+autoplay
+muted
+loop
+playsinline
+webkit-playsinline
+preload="auto"
+poster="./wajiha.png">
+
 <source src="./wajihavid.mp4" type="video/mp4">
+
 متصفحك لا يدعم تشغيل الفيديو.
 </video>
+
+<img class="video-poster"
+id="videoPoster"
+src="./wajiha.png"
+alt="واجهة متجر عمدة المملكة">
 
 <div class="video-overlay">
 <div class="sale-text">تخفيضات كبيرة لأصحاب الجملة</div>
@@ -850,6 +931,12 @@ onclick="setCategory('other',this)">✨ منتجات أخرى</button>
 </div>
 
 <div class="products" id="products"></div>
+
+<div class="slider-controls">
+<button class="dark-btn" id="sliderToggle" onclick="toggleSlider()">
+⏸ إيقاف حركة المنتجات
+</button>
+</div>
 
 <div class="empty" id="empty">
 لا توجد منتجات في هذا القسم حالياً.
@@ -1039,6 +1126,59 @@ target="_blank" rel="noopener">
 </a>
 
 <script>
+
+/* تشغيل فيديو الواجهة بأسرع ما يسمح به المتصفح */
+
+const heroVideo=document.getElementById("heroVideo");
+const videoContainer=document.getElementById("videoContainer");
+
+function playHeroVideo(){
+
+heroVideo.muted=true;
+
+const playPromise=heroVideo.play();
+
+if(playPromise!==undefined){
+
+playPromise.then(()=>{
+
+if(heroVideo.readyState>=2){
+videoContainer.classList.add("video-ready");
+}
+
+}).catch(()=>{
+
+/* تبقى صورة الواجهة ظاهرة إذا منع المتصفح التشغيل */
+
+});
+
+}
+
+}
+
+heroVideo.addEventListener("playing",()=>{
+videoContainer.classList.add("video-ready");
+});
+
+heroVideo.addEventListener("canplay",()=>{
+playHeroVideo();
+});
+
+heroVideo.addEventListener("loadeddata",()=>{
+playHeroVideo();
+});
+
+document.addEventListener("visibilitychange",()=>{
+
+if(!document.hidden){
+playHeroVideo();
+}
+
+});
+
+window.addEventListener("load",()=>{
+playHeroVideo();
+});
 
 /* بيانات المنتجات */
 
@@ -1307,6 +1447,62 @@ countElement.textContent=count;
 
 }
 
+/* حركة المنتجات التلقائية */
+
+let sliderTimer=null;
+let sliderPaused=false;
+
+function startSlider(){
+
+if(sliderTimer){
+clearInterval(sliderTimer);
+}
+
+sliderTimer=setInterval(()=>{
+
+if(sliderPaused)return;
+
+const container=document.getElementById("products");
+
+if(container.children.length<=1)return;
+
+const maxScroll=container.scrollWidth-container.clientWidth;
+
+if(maxScroll<=0)return;
+
+const currentPosition=Math.abs(container.scrollLeft);
+
+if(currentPosition>=maxScroll-5){
+
+container.scrollTo({
+left:0,
+behavior:"smooth"
+});
+
+}else{
+
+container.scrollBy({
+left:-238,
+behavior:"smooth"
+});
+
+}
+
+},1500);
+
+}
+
+function toggleSlider(){
+
+sliderPaused=!sliderPaused;
+
+document.getElementById("sliderToggle").textContent=
+sliderPaused
+?"▶ تشغيل حركة المنتجات"
+:"⏸ إيقاف حركة المنتجات";
+
+}
+
 /* التعهد */
 
 function openPledge(){
@@ -1401,6 +1597,7 @@ window.open(url,"_blank");
 
 renderProducts();
 renderCart();
+startSlider();
 
 </script>
 
